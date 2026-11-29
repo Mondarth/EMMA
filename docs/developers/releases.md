@@ -106,8 +106,35 @@ submission that fails, such as a build AMO finds invalid, is the release run's e
 version is released everywhere else; submit it by hand from AMO's developer hub, with the build attached to the
 release.
 
-The Chrome Web Store is not submitted to yet: its first version is made by hand from the release's Chromium build, and
-later versions will be submitted by the release once the item exists.
+### Submitting the extension to the Chrome Web Store
+
+Each release of the extension also submits its Chromium build to the Chrome Web Store's item, for review
+(`scripts/release/package.ts`, `scripts/chrome-web-store.ts`), through the store's API (v2):
+
+1. it asks the item's status: a version the store holds already, published or in review, is submitted no more;
+2. uploads the build, and waits for the store to process it;
+3. publishes it, which submits it for review, to be published once approved, with the visibility the item has.
+
+The release does not wait for the review. Another version still in review is not cancelled for a newer one: the
+release says so, and the newer is submitted by hand on the developer dashboard, or by running the release again once
+the review is over. A failure is the release run's error, but the release goes on, as with AMO.
+
+The release signs in as the service account linked to the store's publisher (the dashboard's **Account** page), with
+no key kept: Google's Workload Identity Federation takes GitHub's own token for the run, from this repository alone,
+for an hour's access token with the `chromewebstore` scope (`google-github-actions/auth`). It is set up with these
+repository variables, none of them secret:
+
+| Variable                         | What                                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `CWS_WORKLOAD_IDENTITY_PROVIDER` | The provider's resource name: `projects/<number>/locations/global/workloadIdentityPools/…`   |
+| `CWS_SERVICE_ACCOUNT`            | The service account's email                                                                  |
+| `CWS_PUBLISHER_ID`               | The publisher's ID, on the dashboard's **Settings** page                                     |
+| `CWS_ITEM_ID`                    | The item's ID, the extension's                                                               |
+
+The provider admits this repository alone (its condition `assertion.repository == 'Mondarth/EMMA'`), and only its
+tokens may act as the service account (`roles/iam.workloadIdentityUser`, granted to
+`principalSet://…/attribute.repository/Mondarth/EMMA`). Without the variables, the Chromium build is released but not
+submitted.
 
 ### Tags
 
