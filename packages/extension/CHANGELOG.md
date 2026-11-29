@@ -1,3 +1,9 @@
+## [0.16.2](https://github.com/Mondarth/EMMA/compare/extension-v0.16.1...extension-v0.16.2) (2026-11-29)
+
+### Bug Fixes
+
+* **setup:** keep noncharacters out of the script Chromium injects ([e99e6cd](https://github.com/Mondarth/EMMA/commit/e99e6cd963829bf580684c6686ee3a2e3649828c))
+
 ## [0.16.1](https://github.com/Mondarth/EMMA/compare/extension-v0.16.0...extension-v0.16.1) (2026-11-27)
 
 ### Bug Fixes
