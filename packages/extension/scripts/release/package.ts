@@ -5,7 +5,9 @@
  * from, build it for each browser with EMMA's catalogue, which it refuses to release without, check the
  * Firefox build and that its key is not in either build in plain text, and package both builds into `releases/`:
  *
- * - the Chromium build, zipped, for the Chrome Web Store, or for loading unpacked;
+ * - the Chromium build, zipped, for loading unpacked, which, when `CWS_ACCESS_TOKEN`, `CWS_PUBLISHER_ID` and
+ *   `CWS_ITEM_ID` are given, is uploaded to the Chrome Web Store's item and submitted for review (see
+ *   `scripts/chrome-web-store.ts`);
  * - the Firefox build, zipped, which, when `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` hold an API key from
  *   addons.mozilla.org, is submitted there as a listed version, for Mozilla's review, with the listing
  *   `store/amo-metadata.json` gives and the source it is built from (see `scripts/amo.ts`). The release does not wait
@@ -24,6 +26,7 @@ import { EXTENSION_RELEASE_DEFAULTS, requireReleaseDefaults } from '@mondarth/em
 
 import { submitListed } from '../amo.ts';
 import type { AmoKey, AmoListing } from '../amo.ts';
+import { submitToStore } from '../chrome-web-store.ts';
 import { GECKO_ID } from '../manifest.ts';
 
 /** The extension's package, `packages/extension`. */
@@ -115,6 +118,34 @@ async function submit(firefox: string, version: string, key: AmoKey): Promise<vo
 }
 
 /**
+ * Submit the Chromium build to the Chrome Web Store, for review. A failure is reported as the release's error, and the
+ * release goes on.
+ * @param chromium - The Chromium build, zipped
+ * @param version - The release version
+ * @param store - The access token, the publisher and the item
+ * @param store.token - The access token
+ * @param store.publisher - The publisher's ID
+ * @param store.item - The item's ID
+ */
+async function submitToChrome(
+  chromium: string,
+  version: string,
+  store: { readonly token: string; readonly publisher: string; readonly item: string },
+): Promise<void> {
+  try {
+    const submitted = await submitToStore(fs.readFileSync(chromium), version, { ...store, send: globalThis.fetch });
+    console.log(
+      submitted.result === 'held'
+        ? `The Chrome Web Store holds ${version} already: nothing more is submitted`
+        : `Submitted ${version} to the Chrome Web Store, for review (${submitted.state})`,
+    );
+  } catch (error) {
+    // GitHub's annotation, so that the run shows it: the release goes on without it.
+    console.log(`::error title=Chrome Web Store::${version} was not submitted: ${String(error)}`);
+  }
+}
+
+/**
  * Package both builds into `releases/`.
  * @param version - The release version, without a leading `v`
  * @returns The paths of the packages created
@@ -133,6 +164,12 @@ async function createPackages(version: string): Promise<string[]> {
   const secret = process.env.AMO_JWT_SECRET;
   if (issuer && secret) await submit(firefox, version, { issuer, secret });
   else console.warn('No AMO_JWT_ISSUER and AMO_JWT_SECRET: the Firefox build is not submitted to addons.mozilla.org');
+
+  const token = process.env.CWS_ACCESS_TOKEN;
+  const publisher = process.env.CWS_PUBLISHER_ID;
+  const item = process.env.CWS_ITEM_ID;
+  if (token && publisher && item) await submitToChrome(chromium, version, { token, publisher, item });
+  else console.warn('No Chrome Web Store token, publisher or item: the Chromium build is not submitted there');
   return [chromium, firefox];
 }
 
