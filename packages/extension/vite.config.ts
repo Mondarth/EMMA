@@ -27,6 +27,10 @@ function extensionFiles(target: Target): Plugin {
       if (!fs.existsSync(SETUP_SCRIPT)) {
         throw new Error(`Build @mondarth/emma-setup first: ${SETUP_SCRIPT} is missing`);
       }
+      // Chromium refuses to inject a script holding a Unicode noncharacter (packages/setup/scripts/build/noncharacters.ts).
+      if (/\p{Noncharacter_Code_Point}/u.test(fs.readFileSync(SETUP_SCRIPT, 'utf8'))) {
+        throw new Error(`${SETUP_SCRIPT} holds a Unicode noncharacter, which Chromium will not inject`);
+      }
       this.emitFile({
         type: 'asset',
         fileName: 'manifest.json',
