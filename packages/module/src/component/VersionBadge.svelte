@@ -20,10 +20,11 @@
 {/snippet}
 
 {#if badge === null}
-  <span class="emma-version" data-tooltip={unlisted ? localize('MONDARTH-EMMA.Versions.Unlisted') : undefined}
-    >{version}{@render unlistedMark()}{#if unlisted}<span class="emma-badge-text"
-        >{localize('MONDARTH-EMMA.Versions.Unlisted')}</span
-      >{/if}</span>
+  <span class="emma-version" data-tooltip={unlisted ? localize('MONDARTH-EMMA.Versions.Unlisted') : undefined}>
+    {version}{@render unlistedMark()}{#if unlisted}<span class="emma-badge-text">
+        {localize('MONDARTH-EMMA.Versions.Unlisted')}
+      </span>{/if}
+  </span>
 {:else}
   <span class={['emma-version', 'emma-badge', badge.type]} data-tooltip-html={badge.tooltip}>
     <i class={[badge.icon, 'fa-fw']} inert></i>

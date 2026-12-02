@@ -129,9 +129,10 @@
                 aria-label={label}
                 data-tooltip={label}></i>
             {/if}
-            <span class="emma-module-title"
-              >{entry.title}{#if ignored && ignoredNoteOf(entry.id) !== undefined}
-                <span class="emma-note">[{ignoredNoteOf(entry.id)}]</span>{/if}</span>
+            <span class="emma-module-title">
+              {entry.title}{#if ignored && ignoredNoteOf(entry.id) !== undefined}
+                <span class="emma-note">[{ignoredNoteOf(entry.id)}]</span>{/if}
+            </span>
           </label>
           <span class="emma-module-version"><ModuleVersion {entry} {versions} {badges} /></span>
           <DisclosureButton
