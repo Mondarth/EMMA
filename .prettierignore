@@ -1,7 +1,11 @@
 **/dist
 **/coverage
-# MyST Markdown uses syntax (definition lists, colon fences) that Prettier would rewrite
+# MyST Markdown uses syntax (definition lists, colon fences) that Prettier would rewrite: the documentation sets'
+# folders, the developer guide's and the module's and the extension's
 /docs
+/packages/*/docs
+# Written by @mondarth/create-docs, which keeps them as it writes them (`pnpm exec create-docs --dir <folder>`)
+/.github/workflows/docs-*.yml
 **/releases
 **/tests/e2e/.data
 **/tests/e2e/test-results

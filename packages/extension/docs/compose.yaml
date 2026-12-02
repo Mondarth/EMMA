@@ -1,0 +1,22 @@
+# Written by @mondarth/create-docs for the documentation set emma/extension. To
+# bring it up to date, run `pnpm exec create-docs --dir packages/extension/docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
+#
+#   pnpm docs:extension:build   build the HTML into packages/extension/docs/_build/html
+#   pnpm docs:extension:dev     live preview on http://localhost:8000 (DOCS_PORT)
+#
+# The toolchain image is the newest of its major version: `docker compose -f packages/extension/docs/compose.yaml pull` fetches it.
+name: docs-emma-extension
+
+services:
+  docs:
+    image: ${DOCS_IMAGE:-ghcr.io/mondarth/sphinx:0}
+    # Build as the calling user, so that the output is not owned by root.
+    user: '${DOCS_UID:-1000}:${DOCS_GID:-1000}'
+    volumes:
+      - .:/docs
+    environment:
+      # The version the documentation describes; a release build sets it.
+      DOCS_VERSION: ${DOCS_VERSION:-dev}
+    ports:
+      - '${DOCS_PORT:-8000}:8000'

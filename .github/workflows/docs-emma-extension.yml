@@ -1,0 +1,101 @@
+# Written by @mondarth/create-docs for the documentation set emma/extension. To
+# bring it up to date, run `pnpm exec create-docs --dir packages/extension/docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
+#
+# EMMA browser extension, published to docs.mondarth.com, at /emma/extension/<version>/:
+#
+#   - at each release of the package it documents (packages/extension/package.json), when the release's tag is pushed
+#     (extension-v<version>), or when the release workflow calls this one (a tag pushed with the default
+#     GITHUB_TOKEN starts no workflow);
+#   - by hand (Actions > Docs: EMMA browser extension > Run workflow): any versions, from any branch, tag or commit, as
+#     a correction to a version already released, built from its documentation maintenance branch, or the
+#     documentation of a release published after it. Each upload is a revision of its version: the newest is served.
+#
+# Pull requests that change the set build it.
+name: "Docs: EMMA browser extension"
+
+on:
+  pull_request:
+    paths:
+      - 'packages/extension/docs/**'
+      - '.github/workflows/docs-emma-extension.yml'
+  push:
+    tags:
+      - 'extension-v*'
+  workflow_call:
+    inputs:
+      versions:
+        description: The versions to publish as, separated by spaces (blank, the package's own)
+        type: string
+        default: ''
+      ref:
+        description: The branch, tag or commit to build (blank, the one this run is for)
+        type: string
+        default: ''
+    secrets:
+      MONDARTH_DOCS_KEY_EMMA_EXTENSION:
+        required: true
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: The versions to publish as, separated by spaces (blank, the package's own)
+        required: false
+      ref:
+        description: The branch, tag or commit to build (blank, the one this run is started on)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: "Build EMMA browser extension"
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the dependencies, create-docs with them
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the documentation
+        run: pnpm run --if-present docs:extension:prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build the documentation
+        run: DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/extension/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html
+
+  publish:
+    name: "Publish EMMA browser extension"
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the dependencies, create-docs with them
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the documentation
+        run: pnpm run --if-present docs:extension:prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Each version is built on its own, as each page's footer names its version, then uploaded.
+      - name: Build and publish each version
+        run: |
+          versions="${VERSIONS:-$(pnpm exec create-docs version --dir packages/extension/docs)}"
+          for version in ${versions}; do
+            rm -rf packages/extension/docs/_build
+            DOCS_VERSION="${version}" DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/extension/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html
+            pnpm exec create-docs publish --dir packages/extension/docs --version "${version}"
+          done
+        env:
+          VERSIONS: ${{ inputs.versions }}
+          MONDARTH_DOCS_KEY: ${{ secrets.MONDARTH_DOCS_KEY_EMMA_EXTENSION }}

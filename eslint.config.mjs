@@ -10,7 +10,7 @@ export default defineConfig(
   {
     ignores: [
       '.foundryvtt/',
-      'docs/_build/',
+      '**/docs/_build/',
       '**/.vite-cache/',
       '**/coverage/',
       '**/dist/',

@@ -68,7 +68,7 @@ extension's the first, with the accounts':
 obscured by `packages/core/src/obscure.ts`: each is split into chunks, and each chunk masked by bytes of its own that
 look random, so neither the key nor any long run of it is in the bundle as text. The pads are made from the text, so
 every build of a release is the same, which signing the extension again relies on (see
-[Releases](releases.md#signing-the-extension-again)). It is not encryption, as the pads ship beside the chunks; it keeps the key out of casual sight, and out of a search of the code.
+[Releases](releases.md#submitting-the-extension-to-addonsmozillaorg)). It is not encryption, as the pads ship beside the chunks; it keeps the key out of casual sight, and out of a search of the code.
 EMMA reveals it when it uses it, with `defaultCatalogue()` (`src/module/lib/default-catalogue.ts`, through
 `packages/core/src/default-catalogue.ts`). The setup screen's script and the browser extension are built with the URL
 alone, as `__EMMA_CATALOGUE_URL__` (`catalogueUrlDefine`), which is no secret.

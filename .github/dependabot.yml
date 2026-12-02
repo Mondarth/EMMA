@@ -2,25 +2,7 @@ version: 2
 
 # Every update is raised as a pull request against `dev`, like any other change.
 updates:
-  # Documentation toolchain (Sphinx and its extensions).
-  - package-ecosystem: pip
-    directory: /docs
-    target-branch: dev
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: build
-      include: scope
-
-  # Base image of the documentation container.
-  - package-ecosystem: docker
-    directory: /docs
-    target-branch: dev
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: build
-      include: scope
+  # The documentation's toolchain is Mondarth/docs' image, at its major version (each set's compose.yaml).
 
   - package-ecosystem: github-actions
     directories:

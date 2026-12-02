@@ -1,0 +1,10 @@
+{
+  "product": "emma",
+  "set": "developer",
+  "title": "EMMA developer guide",
+  "audience": "internal",
+  "source": "https://github.com/Mondarth/EMMA",
+  "version": {
+    "from": "packages/module/module.json"
+  }
+}

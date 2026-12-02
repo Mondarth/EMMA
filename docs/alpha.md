@@ -2,8 +2,10 @@
 orphan: true
 ---
 
-# EMMA's alpha
+# EMMA's alpha has moved
 
-EMMA is no longer an alpha. Versions of the EMMA extension before 0.16.0 link to this page from their footer: update
-the browser extension (see [Installing](extension.md#installing)), and see [Help and feedback](help.md) for where to
-ask questions and report problems.
+EMMA's documentation for those who use it is now published on docs.mondarth.com: [EMMA's alpha](https://docs.mondarth.com/emma/extension/latest/alpha.html).
+
+```{raw} html
+<meta http-equiv="refresh" content="0; url=https://docs.mondarth.com/emma/extension/latest/alpha.html">
+```

@@ -25,7 +25,7 @@ export default {
     await onlyCommitsTo(FOLDERS, ['@semantic-release/commit-analyzer', { preset: 'conventionalcommits' }]),
     await onlyCommitsTo(FOLDERS, ['@semantic-release/release-notes-generator', { preset: 'conventionalcommits' }]),
     '@semantic-release/changelog',
-    // Stamps the version into module.json and docs/conf.py, builds, and zips packages/module/releases/module-v<version>.zip.
+    // Stamps the version into module.json, builds, and zips packages/module/releases/module-v<version>.zip.
     // Afterwards, hands the version to the later jobs of the release workflow.
     [
       '@semantic-release/exec',
@@ -38,7 +38,7 @@ export default {
     [
       '@semantic-release/git',
       {
-        assets: ['CHANGELOG.md', 'packages/module/module.json', 'docs/conf.py'],
+        assets: ['CHANGELOG.md', 'packages/module/module.json'],
         message: 'chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}',
       },
     ],
