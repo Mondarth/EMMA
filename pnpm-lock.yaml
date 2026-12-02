@@ -122,8 +122,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.6.1)(supports-color@7.2.0))
       '@mondarth/create-docs':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
       '@mondarth/emma-release':
         specifier: workspace:*
         version: link:packages/release
@@ -712,8 +712,8 @@ packages:
   '@mdn/browser-compat-data@8.1.4':
     resolution: {integrity: sha512-Cgp3OP3u9x57kT1sZPI115SP5H1IyaBhdDPnvnHRYZ1988kW83wuqcIdcMinLJXlMKOL5Y2cufWHzngh5cVtow==}
 
-  '@mondarth/create-docs@0.3.0':
-    resolution: {integrity: sha512-Sk9PDHHbR//k3VNmZOmxbe86tnqUVJgCUZFO6hm5BW2XtQrMLQKeUXC9IVeGcn4Yeb7VYThXmS7YxUzgP4m3iw==}
+  '@mondarth/create-docs@0.4.0':
+    resolution: {integrity: sha512-94F0DgwTE5aRzdyUIS8Gl+Cm9mjPqLtyAiDKfVw6L3I1ltSNnOg7z8yUQFnVV5Xuwj2NlsNAyC9IWfqzIP+d2g==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -5638,7 +5638,7 @@ snapshots:
 
   '@mdn/browser-compat-data@8.1.4': {}
 
-  '@mondarth/create-docs@0.3.0': {}
+  '@mondarth/create-docs@0.4.0': {}
 
   '@mondarth/fvtt-package-catalogue-contract@0.4.1':
     dependencies:
