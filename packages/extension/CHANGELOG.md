@@ -1,3 +1,9 @@
+## [0.17.0](https://github.com/Mondarth/EMMA/compare/extension-v0.16.2...extension-v0.17.0) (2026-12-02)
+
+### Features
+
+* **extension:** submit each release to the Chrome Web Store ([e1aac6a](https://github.com/Mondarth/EMMA/commit/e1aac6af4281e15739e689a27e8d58928e131eab))
+
 ## [0.16.2](https://github.com/Mondarth/EMMA/compare/extension-v0.16.1...extension-v0.16.2) (2026-11-29)
 
 ### Bug Fixes
