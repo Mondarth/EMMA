@@ -161,8 +161,9 @@
   {/if}
   {@const stopped = run?.needed?.[key]}
   {#if state === 'skipped' && stopped !== undefined}
-    <span class="emma-plan-needed emma-plan-below"
-      >{format('Run.Needs', { steps: stopped.map(stepText).join(', ') })}</span>
+    <span class="emma-plan-needed emma-plan-below">
+      {format('Run.Needs', { steps: stopped.map(stepText).join(', ') })}
+    </span>
   {/if}
 {/snippet}
 
@@ -283,8 +284,9 @@
               {#if guard.recommended}
                 <span class="emma-plan-needed">{localize('Plan.Recommended')}</span>
               {:else if guard.packages !== undefined}
-                <span class="emma-plan-needed"
-                  >{format('Plan.BackupUses', { packages: guard.packages.join(', ') })}</span>
+                <span class="emma-plan-needed">
+                  {format('Plan.BackupUses', { packages: guard.packages.join(', ') })}
+                </span>
               {/if}
             </th>
             <td>
@@ -340,8 +342,9 @@
                   aria-label={format('Plan.CoreBlocked', { reason: coreBlocked })}
                   data-tooltip={coreBlocked}></i>
               {/if}
-              <span class="emma-plan-name" data-tooltip={name}
-                ><TreeLink title={name} link={linkOf(choice.key)} {onOpen} /></span>
+              <span class="emma-plan-name" data-tooltip={name}>
+                <TreeLink title={name} link={linkOf(choice.key)} {onOpen} />
+              </span>
               {@render stateOf(choice.key)}
             </span>
             {@render whyOf(choice.key)}
@@ -371,7 +374,9 @@
                     (older !== undefined || newest !== undefined) && 'emma-plan-older',
                     newest !== undefined && 'emma-plan-not-newest',
                   ]}
-                  data-tooltip={notNewest}>{choice.chosen}</span>
+                  data-tooltip={notNewest}>
+                  {choice.chosen}
+                </span>
                 {#if notNewest !== undefined}
                   <span class="emma-visually-hidden">{notNewest}</span>
                 {/if}
@@ -412,7 +417,9 @@
                     disabled={running || updates.locked}
                     onclick={() => {
                       void updates.busy.run('plan:core', 'planning', () => updates.choose('core', older.version));
-                    }}>{format('Plan.ChooseNewest', { version: older.version })}</button>
+                    }}>
+                    {format('Plan.ChooseNewest', { version: older.version })}
+                  </button>
                 {:else if older.kind === 'conflict'}
                   {format('Plan.NewestNeeds', {
                     choices: older.remove.map(({ title, version }) => `${title} ${version}`).join(', '),

@@ -316,7 +316,9 @@
         disabled={updates.locked}
         onclick={() => {
           updates.unforce(install.key);
-        }}>{format('Manifest.TakeOut', { title: install.title })}</button>
+        }}>
+        {format('Manifest.TakeOut', { title: install.title })}
+      </button>
     </p>
   {/each}
   {#if listing === null || listing === 'loading'}

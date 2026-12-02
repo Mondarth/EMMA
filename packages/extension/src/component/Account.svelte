@@ -116,7 +116,9 @@
       type="button"
       onclick={() => {
         controller?.abort();
-      }}>{t('accountCancel')}</button>
+      }}>
+      {t('accountCancel')}
+    </button>
   {:else if me === null}
     <p role="status">{t('accountReading')}</p>
   {:else if signedIn !== null}

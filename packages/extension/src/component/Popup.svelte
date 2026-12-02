@@ -67,14 +67,18 @@
                 if (onSetup) onDone();
                 else message = t('activated');
               } else message = t('refused');
-            })}>{t('activate')}</button>
+            })}>
+          {t('activate')}
+        </button>
         <button
           type="button"
           disabled={busy || !onSetup}
           onclick={() =>
             run(async () => {
               if (await openOnce(tab)) onDone();
-            })}>{t('once')}</button>
+            })}>
+          {t('once')}
+        </button>
       </div>
     {:else}
       <p>{t('activated')}</p>
@@ -98,14 +102,18 @@
           onclick={() =>
             run(async () => {
               if (await openOnce(tab)) onDone();
-            })}>{t('openNow')}</button>
+            })}>
+          {t('openNow')}
+        </button>
         <button
           type="button"
           disabled={busy}
           onclick={() =>
             run(async () => {
               sites = await forget(site.origin);
-            })}>{t('forget')}</button>
+            })}>
+          {t('forget')}
+        </button>
       </div>
     {/if}
     {#if message !== undefined}

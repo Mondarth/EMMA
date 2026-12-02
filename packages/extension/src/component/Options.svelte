@@ -56,7 +56,9 @@
             aria-label={t('forgetSite', site.origin)}
             onclick={async () => {
               sites = await forget(site.origin);
-            }}>{t('forget')}</button>
+            }}>
+            {t('forget')}
+          </button>
         </li>
       {/each}
     </ul>
