@@ -199,8 +199,30 @@ jobs:
           for file in *.png; do mv "$file" "screenshot-$file"; done
           gh release upload "$TAG" screenshot-*.png --repo "$GITHUB_REPOSITORY" --clobber
 
-  # After the screenshots, where the extension was released, as the documentation shows the newest release's; a release
-  # of the module alone does not wait for them, nor does a failure to take them hold the documentation back.
+  # Each guide, published to docs.mondarth.com at its package's release, by its own workflow (create-docs'), called
+  # here: the release commit's [skip ci] keeps its tag from starting it. The extension's guide waits for the release's
+  # screenshots, which it shows, without a failure to take them holding it back.
+  module-docs:
+    name: Publish the module's guide
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.release.outputs.module-version != '' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs-emma-module.yml
+    with:
+      ref: v${{ needs.release.outputs.module-version }}
+    secrets: inherit
+
+  extension-docs:
+    name: Publish the extension's guide
+    needs: [release, screenshot-assets]
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.release.outputs.extension-version != '' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs-emma-extension.yml
+    with:
+      ref: extension-v${{ needs.release.outputs.extension-version }}
+    secrets: inherit
 
   sync-dev:
     name: Bring dev up to date
