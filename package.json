@@ -53,8 +53,8 @@
     "docs:extension:prepare": "scripts/docs/fetch-screenshots.sh"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/eslintrc": "^3.3.6",
     "@eslint/js": "^10.0.1",
     "@mondarth/create-docs": "^0.4.0",
@@ -85,7 +85,7 @@
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.0",
     "prettier-plugin-svelte": "^4.1.1",
     "semantic-release": "^25.0.9",
