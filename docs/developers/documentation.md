@@ -1,53 +1,45 @@
 # Documentation
 
-The documentation is built with [Sphinx](https://www.sphinx-doc.org/en/master/). Pages are written in Markdown using
-[MyST](https://myst-parser.readthedocs.io/), which keeps Sphinx's directives and roles available, and use the
-[furo](https://pradyunsg.me/furo/) theme.
+EMMA's documentation is three sets, each set up by `@mondarth/create-docs`
+([Mondarth/docs](https://mondarth.github.io/docs/developer/create-docs.html)) and built with Sphinx and MyST, in the
+Mondarth theme, in the Mondarth toolchain image (`ghcr.io/mondarth/sphinx`). Nothing Python-related is installed on the
+host.
 
-All of the Python tooling lives in a Docker image built from `docs/Dockerfile`, with its dependencies pinned in
-`docs/requirements.txt`. Nothing Python-related is installed on the host.
+| Set | Folder | Published |
+| --- | --- | --- |
+| `emma/module` | `packages/module/docs/` | to [docs.mondarth.com](https://docs.mondarth.com/emma/module/latest/), at each release of the module (`v*`), or by hand |
+| `emma/extension` | `packages/extension/docs/` | to [docs.mondarth.com](https://docs.mondarth.com/emma/extension/latest/), at each release of the extension (`extension-v*`), or by hand |
+| `emma/developer` | `docs/` | to this repository's GitHub Pages, at each push to `main` that changes it |
 
-## Building
+The module's guide is how EMMA is used in a world, and where to get help; the extension's, EMMA on the setup screen.
+This guide is for EMMA's developers. The pages the guides had here (`usage`, `help`, `extension`, `alpha`) are now pages
+that send the reader on to docs.mondarth.com, where released versions of EMMA link them.
 
-```sh
-pnpm build:docs
-```
-
-This builds the image if necessary and writes the HTML to `docs/_build/html`. It is the same as running
-
-```sh
-docker compose run --rm --user "$(id -u):$(id -g)" docs make html
-```
-
-The guide to the browser extension shows its store screenshots, which are not kept in the repository: each release of
-the extension takes them, and attaches them to its GitHub release (see {doc}`releases`). The documentation's own build
-fetches the newest; to see them in a local build, fetch them first, with the GitHub CLI signed in:
+## Building and previewing
 
 ```sh
-scripts/docs/fetch-screenshots.sh
+pnpm docs:module:build      # packages/module/docs/_build/html
+pnpm docs:extension:build   # packages/extension/docs/_build/html
+pnpm docs:developer:build   # docs/_build/html
+pnpm docs:<set>:dev         # live preview on http://localhost:8000
 ```
 
-Without them, the build warns of each picture it cannot find, and goes on.
+Warnings fail a build. The extension's guide shows its store screenshots, which are not kept in the repository: each
+release of the extension takes them, and attaches them to its GitHub release (see {doc}`releases`). Its prepare
+script, `docs:extension:prepare` (`scripts/docs/fetch-screenshots.sh`), fetches the newest, with the GitHub CLI signed
+in: the set's build and its workflow run it first.
 
-## Live preview
+## Publishing
 
-```sh
-pnpm devserve:docs
-```
+Each set's workflow (`.github/workflows/docs-emma-<set>.yml`) builds it on each pull request that changes it, and
+publishes it: a public set at each release of its package, with its key, the repository's secret
+`MONDARTH_DOCS_KEY_EMMA_MODULE` or `MONDARTH_DOCS_KEY_EMMA_EXTENSION`; and by hand (**Actions**, the set's workflow,
+**Run workflow**), any versions, from any branch, tag or commit, to correct a version's documentation after its
+release. `pnpm docs:<set>:check` checks a set's setup.
 
-This serves the documentation at <http://localhost:8000> and rebuilds and reloads it whenever a page changes. It is the
-same as running
+## The toolchain
 
-```sh
-docker compose run --rm --service-ports --user "$(id -u):$(id -g)" docs make livehtml
-```
-
-## Updating the tooling
-
-Change the pinned versions in `docs/requirements.txt` (or the base image in `docs/Dockerfile`) and rebuild the image:
-
-```sh
-docker compose build docs
-```
-
-Dependabot proposes these updates automatically.
+The toolchain image is Mondarth/docs', at its major version: `docker compose -f <folder>/compose.yaml pull` fetches its
+newest. Its extensions, beyond those every set has (MyST, Mermaid, to-dos), are switched on in a set's `conf.py`: see
+[create-docs' extensions](https://mondarth.github.io/docs/developer/create-docs.html#extensions).
+`pnpm exec create-docs --dir <folder>` brings a set's generated files up to date.

@@ -25,5 +25,5 @@ EMMA runs only on the servers you activate it on, and asks for each. To find upd
 the IDs, versions and manifest URLs of the installed game systems and modules, and your sign-in. It sends nothing about
 your worlds, your server or you otherwise. See https://accounts.mondarth.com/privacy.
 
-EMMA is not made by, nor endorsed by, Foundry Gaming. Documentation: https://mondarth.github.io/EMMA/ · Discord:
+EMMA is not made by, nor endorsed by, Foundry Gaming. Documentation: https://docs.mondarth.com/emma/ · Discord:
 https://discord.gg/uJqFdjNsU4 · Source: https://github.com/Mondarth/EMMA

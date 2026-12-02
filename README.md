@@ -57,7 +57,7 @@ Hypothetical mode, for GMs:
 - **One quick lookup**: every version of the game system and the installed modules, and Foundry's own builds, comes
   from EMMA's package catalogue in one request, each version read from its own manifest.
 
-For details refer to the [detailed documentation](https://mondarth.github.io/EMMA/). To work on the module, see
+For details refer to the [detailed documentation](https://docs.mondarth.com/emma/). To work on the module, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## AI Disclosure

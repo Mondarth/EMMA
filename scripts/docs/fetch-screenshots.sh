@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Fetch the browser extension's store screenshots, which the guide shows, from the newest extension release that has
-# them (see .github/workflows/store-screenshots.yml), into docs/_static/screenshots/ (ignored by git).
+# them (see .github/workflows/store-screenshots.yml), into packages/extension/docs/_static/screenshots/ (ignored by
+# git). It is the extension's documentation set's prepare script (docs:extension:prepare), which its build and its
+# workflow run first.
 #
 #   scripts/docs/fetch-screenshots.sh
 #
@@ -10,7 +12,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 repo="${GITHUB_REPOSITORY:-Mondarth/EMMA}"
-target=docs/_static/screenshots
+target=packages/extension/docs/_static/screenshots
 
 rm -rf "$target"
 mkdir -p "$target"

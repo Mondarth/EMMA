@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "layout": {
+    "name": "developer",
+    "tagPrefix": "",
+    "branch": "main",
+    "publish": "workflow"
+  },
+  "files": {
+    "docs/.gitignore": "b92b024a9f37894d3834b6d6bf3f68e161f0aa4199f22ad94ae0cc7c290383e9",
+    "docs/compose.yaml": "81a3150566c345438e7257ec2374edc4c49197d9731af1ecd31d667ce580aaad",
+    ".github/workflows/docs-emma-developer.yml": "b280ab331541c392c5f79e1a2b1bacffbb66036df457ef7091f1af90e21f2beb"
+  },
+  "scripts": {
+    "docs:developer:build": "pnpm run --if-present docs:developer:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html",
+    "docs:developer:dev": "pnpm run --if-present docs:developer:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --service-ports docs mondarth-docs livehtml",
+    "docs:developer:check": "create-docs check --dir docs"
+  }
+}

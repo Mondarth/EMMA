@@ -23,7 +23,7 @@ on the developer hub, choosing to list it, with the source from the release's ta
 - **Tags:** none needed.
 - **Support e-mail:** to add (none is given here).
 - **Support site:** https://github.com/Mondarth/EMMA/issues
-- **Homepage:** https://mondarth.github.io/EMMA/extension.html
+- **Homepage:** https://docs.mondarth.com/emma/extension/latest/extension.html
 - **Requires payment, non-free services or software, or additional hardware:** **Yes**. Finding updates and packages
   to install needs an EMMA subscription, and the extension needs a Foundry VTT server, which needs a Foundry VTT
   licence. The installation tree works without a subscription.

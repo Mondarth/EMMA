@@ -130,27 +130,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  docs:
-    name: Docs
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      # Python tooling stays inside the image built from docs/Dockerfile; nothing is installed on the runner.
-      - name: Build documentation
-        run: docker compose run --rm --user "$(id -u):$(id -g)" docs make html
-      - name: Upload documentation
-        uses: actions/upload-artifact@v7
-        with:
-          name: documentation
-          path: docs/_build/html/
-          if-no-files-found: error
-          retention-days: 7
-
   # A single required check for the branch rulesets.
   ci-passed:
     name: CI passed
     if: ${{ always() }}
-    needs: [commits, typecheck, lint, svelte-check, test, build, docs]
+    needs: [commits, typecheck, lint, svelte-check, test, build]
     runs-on: ubuntu-latest
     steps:
       - name: Check that every job passed (or was skipped)

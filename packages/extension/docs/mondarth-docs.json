@@ -1,0 +1,10 @@
+{
+  "product": "emma",
+  "set": "extension",
+  "title": "EMMA browser extension",
+  "audience": "public",
+  "source": "https://github.com/Mondarth/EMMA",
+  "version": {
+    "from": "packages/extension/package.json"
+  }
+}

@@ -201,15 +201,6 @@ jobs:
 
   # After the screenshots, where the extension was released, as the documentation shows the newest release's; a release
   # of the module alone does not wait for them, nor does a failure to take them hold the documentation back.
-  docs:
-    name: Publish documentation
-    needs: [release, screenshot-assets]
-    if: ${{ !cancelled() && needs.release.result == 'success' && (needs.release.outputs.module-version != '' || needs.release.outputs.extension-version != '') }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/build-and-deploy-docs.yml
 
   sync-dev:
     name: Bring dev up to date

@@ -121,6 +121,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.6.1)(supports-color@7.2.0))
+      '@mondarth/create-docs':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@mondarth/emma-release':
         specifier: workspace:*
         version: link:packages/release
@@ -708,6 +711,11 @@ packages:
 
   '@mdn/browser-compat-data@8.1.4':
     resolution: {integrity: sha512-Cgp3OP3u9x57kT1sZPI115SP5H1IyaBhdDPnvnHRYZ1988kW83wuqcIdcMinLJXlMKOL5Y2cufWHzngh5cVtow==}
+
+  '@mondarth/create-docs@0.4.0':
+    resolution: {integrity: sha512-94F0DgwTE5aRzdyUIS8Gl+Cm9mjPqLtyAiDKfVw6L3I1ltSNnOg7z8yUQFnVV5Xuwj2NlsNAyC9IWfqzIP+d2g==}
+    engines: {node: '>=24'}
+    hasBin: true
 
   '@mondarth/fvtt-package-catalogue-contract@0.4.1':
     resolution: {integrity: sha512-DC4wSWfnvUBHH7Vae2wug8VZv2gaqBR3TD4yHruPTyviACiSKlmr9FY+Ycm6Y87dZ3JvhFYGsoBDyNOpAwi+8A==}
@@ -5629,6 +5637,8 @@ snapshots:
       prosemirror-view: 1.42.6
 
   '@mdn/browser-compat-data@8.1.4': {}
+
+  '@mondarth/create-docs@0.4.0': {}
 
   '@mondarth/fvtt-package-catalogue-contract@0.4.1':
     dependencies:

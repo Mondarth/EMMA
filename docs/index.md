@@ -1,15 +1,11 @@
-# EMMA - Enhanced Module Manager Application
+# EMMA developer guide
 
 Replaces the Foundry manage module app.
 
-```{toctree}
-:maxdepth: 2
-:caption: Contents:
+EMMA's documentation for those who use it is published on docs.mondarth.com: [the module](https://docs.mondarth.com/emma/module/latest/),
+in a world, and [the browser extension](https://docs.mondarth.com/emma/extension/latest/), on the setup screen. This is
+its developers' guide.
 
-usage.md
-extension.md
-help.md
-```
 
 ```{toctree}
 :maxdepth: 2

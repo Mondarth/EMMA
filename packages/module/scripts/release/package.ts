@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Prepare a release: stamp the version into the manifest and docs, build the bundle and zip the Foundry package.
+ * Prepare a release: stamp the version into the manifest, build the bundle and zip the Foundry package.
  *
  * Run by semantic-release (see `release.config.js`) as `node scripts/release/package.ts <version>`.
  */
@@ -18,7 +18,6 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 /** The repository, which holds the documentation and the files shared by every package. */
 const REPOSITORY = path.resolve(ROOT, '../..');
 const MANIFEST = path.join(ROOT, 'module.json');
-const DOCS_CONF = path.join(REPOSITORY, 'docs/conf.py');
 const DIST = path.join(ROOT, 'dist');
 const RELEASES = path.join(ROOT, 'releases');
 
@@ -70,20 +69,6 @@ function stampManifest(version: string): void {
 }
 
 /**
- * Write the release version into the Sphinx configuration.
- * @param version - The release version, without a leading `v`
- */
-function stampDocs(version: string): void {
-  const conf = fs.readFileSync(DOCS_CONF, 'utf8');
-  const stamped = conf.replace(/^release\s*=.*$/m, `release = '${version}'`);
-  if (stamped === conf && !conf.includes(`release = '${version}'`)) {
-    throw new Error(`No "release = ..." line found in ${DOCS_CONF}`);
-  }
-
-  fs.writeFileSync(DOCS_CONF, stamped);
-}
-
-/**
  * Build the bundle from a clean `dist/` so nothing stale ends up in the package, and refuse to package a build that
  * holds the default catalogue's key in plain text: it is only ever to be built in obscured.
  */
@@ -129,6 +114,5 @@ if (!releaseVersion || !/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(releaseVersion)
 // Before anything changes: a build without them succeeds, and the release would have no catalogue.
 requireReleaseDefaults(process.env, MODULE_RELEASE_DEFAULTS);
 stampManifest(releaseVersion);
-stampDocs(releaseVersion);
 build();
 console.log(`Created ${path.relative(ROOT, createArchive(releaseVersion))}`);
