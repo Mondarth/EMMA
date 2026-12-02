@@ -59,7 +59,7 @@ export default {
           releaseNameTemplate: 'EMMA browser extension <%= nextRelease.version %>',
           releaseBodyTemplate:
             'The browser extension that brings EMMA to Foundry VTT’s setup screen. See ' +
-            '[installing the browser extension](https://mondarth.github.io/EMMA/extension.html).\n\n' +
+            '[installing the browser extension](https://docs.mondarth.com/emma/extension/latest/extension.html).\n\n' +
             '<%= nextRelease.notes %>',
           successComment:
             ':tada: This <%= issue.pull_request ? "pull request" : "issue" %> is included in the browser extension’s ' +

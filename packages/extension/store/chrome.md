@@ -5,7 +5,10 @@ lists are given as they are named there; check them against the dashboard, which
 
 ## Package
 
-- **Upload:** `emma-extension-chromium-v<version>.zip` from the release, 0.16.0 or later.
+- **Item ID:** `olnfdmjbfgeaepggmpgledojnmfjgkda`.
+- **Upload:** by the release, from 0.16.2's successor on (see the developers' notes on releases): it uploads
+  `emma-extension-chromium-v<version>.zip` and submits it for review. The listing's fields below are set on the
+  dashboard, which the API does not change.
 - **Name** (from the manifest): EMMA for Foundry VTT
 
 ## Store listing
@@ -25,7 +28,7 @@ lists are given as they are named there; check them against the dashboard, which
   5. The Install section: Foundry's listing, a module's drawer open.
 - **Small promo tile** (440 × 280): optional, unless the item is to be featured.
 - **Official URL:** none (it needs a site verified in Search Console; mondarth.com could be, later).
-- **Homepage URL:** https://mondarth.github.io/EMMA/extension.html
+- **Homepage URL:** https://docs.mondarth.com/emma/extension/latest/extension.html
 - **Support URL:** https://github.com/Mondarth/EMMA/issues
 - **Mature content:** No.
 
