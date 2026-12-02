@@ -225,9 +225,10 @@
             aria-label={label}
             data-tooltip={label}></i>
         {/if}
-        <span id={`${optionId(key)}-title`} class="emma-option-title"
-          >{entry.title}{#if ignored && ignoredNoteOf(entry.id) !== undefined}
-            <span class="emma-note">[{ignoredNoteOf(entry.id)}]</span>{/if}</span>
+        <span id={`${optionId(key)}-title`} class="emma-option-title">
+          {entry.title}{#if ignored && ignoredNoteOf(entry.id) !== undefined}
+            <span class="emma-note">[{ignoredNoteOf(entry.id)}]</span>{/if}
+        </span>
       </div>
       <div class="emma-option-version" role="gridcell">
         <ModuleVersion {entry} {versions} {badges} focusable={false} />
