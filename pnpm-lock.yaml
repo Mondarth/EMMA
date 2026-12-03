@@ -251,8 +251,8 @@ importers:
   packages/core:
     dependencies:
       '@mondarth/fvtt-resolver':
-        specifier: 0.11.4
-        version: 0.11.4
+        specifier: 0.11.6
+        version: 0.11.6
 
   packages/extension:
     devDependencies:
@@ -275,8 +275,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@mondarth/fvtt-resolver':
-        specifier: 0.11.4
-        version: 0.11.4
+        specifier: 0.11.6
+        version: 0.11.6
 
   packages/release:
     dependencies:
@@ -300,8 +300,8 @@ importers:
         specifier: 0.6.0
         version: 0.6.0
       '@mondarth/fvtt-resolver':
-        specifier: 0.11.4
-        version: 0.11.4
+        specifier: 0.11.6
+        version: 0.11.6
 
 packages:
 
@@ -737,16 +737,16 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@mondarth/fvtt-package-catalogue-contract@0.4.1':
-    resolution: {integrity: sha512-DC4wSWfnvUBHH7Vae2wug8VZv2gaqBR3TD4yHruPTyviACiSKlmr9FY+Ycm6Y87dZ3JvhFYGsoBDyNOpAwi+8A==}
+  '@mondarth/fvtt-package-catalogue-contract@0.5.0':
+    resolution: {integrity: sha512-1PHJUj70+kGsDuHvuyTToY4pqooNeN/ngByFHkoaBUX8I6vRJZVyw6zb9XLFgtl8K1klzBxesyfBNvNLJmfKvQ==}
     engines: {node: '>=24'}
 
   '@mondarth/fvtt-package-catalogue-contract@0.6.0':
     resolution: {integrity: sha512-wLYAPAoNdIg+1uQGkAIgl77HmlfS9RroyjMv5WKf2FNjWsG8gKEHSeR7LfNo/4SZ1CXsCSmFHAb6rj0eFKnCsw==}
     engines: {node: '>=24'}
 
-  '@mondarth/fvtt-resolver@0.11.4':
-    resolution: {integrity: sha512-Cuu9NeasVwCp42yrNU5LrbyxkoDe05+6qNIB0Hxj+fU4Bhuzs7TAVqF1ppwlF50Ica3ew2tjlzhIVWhTr/uQ0Q==}
+  '@mondarth/fvtt-resolver@0.11.6':
+    resolution: {integrity: sha512-BeijDeuEa1Jxd7XbM4UVZp4TCiWkUkpeXm5KychNs2MbitXFq4bMzXmsBvNdWknvskFeLmtIAl8dJF6Df6ReRQ==}
     engines: {node: '>=24'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -5769,7 +5769,7 @@ snapshots:
 
   '@mondarth/create-docs@0.4.0': {}
 
-  '@mondarth/fvtt-package-catalogue-contract@0.4.1':
+  '@mondarth/fvtt-package-catalogue-contract@0.5.0':
     dependencies:
       zod: 4.6.7
 
@@ -5777,9 +5777,9 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@mondarth/fvtt-resolver@0.11.4':
+  '@mondarth/fvtt-resolver@0.11.6':
     dependencies:
-      '@mondarth/fvtt-package-catalogue-contract': 0.4.1
+      '@mondarth/fvtt-package-catalogue-contract': 0.5.0
       zod: 4.6.7
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
