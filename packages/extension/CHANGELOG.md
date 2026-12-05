@@ -1,3 +1,14 @@
+## [0.18.0](https://github.com/Mondarth/EMMA/compare/extension-v0.17.0...extension-v0.18.0) (2026-12-05)
+
+### Features
+
+* **extension:** run on Foundry VTT 13's setup screen ([1c734a0](https://github.com/Mondarth/EMMA/commit/1c734a097bf90aabb015c71728ca5d89d0650cd7))
+* **module:** run on Foundry VTT 13 as well as 14 ([e4c1715](https://github.com/Mondarth/EMMA/commit/e4c1715403ffc9e3da45e6063e3ce03a4fde0c43))
+
+### Bug Fixes
+
+* **module:** keep icons out of the names of buttons on Foundry VTT 13 ([4ee63e2](https://github.com/Mondarth/EMMA/commit/4ee63e2d06df758d0057ab2d435685fe8f259214))
+
 ## [0.17.0](https://github.com/Mondarth/EMMA/compare/extension-v0.16.2...extension-v0.17.0) (2026-12-02)
 
 ### Features
