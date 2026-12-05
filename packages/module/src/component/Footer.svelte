@@ -54,14 +54,14 @@
   <div class="emma-footer-status" role="status">
     {#if !canManage}
       <p class="emma-read-only">
-        <i class="fa-solid fa-lock" inert></i>
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
         {localize('MONDARTH-EMMA.Footer.ReadOnly')}
       </p>
     {:else if modules.unmet.length > 0}
       <ul class="emma-unmet">
         {#each modules.unmet as { entry, missing } (entry.id)}
           <li>
-            <i class="fa-solid fa-triangle-exclamation" inert></i>
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
             {format('MONDARTH-EMMA.Requirements.Unmet', { module: entry.title, missing: formatList(missing) })}
           </li>
         {/each}
@@ -71,19 +71,19 @@
     {/if}
     {#if unreachable}
       <p class="emma-unreachable">
-        <i class="fa-solid fa-circle-info" inert></i>
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
         {localize('MONDARTH-EMMA.Footer.CatalogueUnreachable')}
       </p>
     {/if}
     {#if nativeBadges}
       <p class="emma-native-badges">
-        <i class="fa-solid fa-triangle-exclamation" inert></i>
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
         {localize('MONDARTH-EMMA.Footer.NativeBadges')}
       </p>
     {/if}
     {#if canManage && disablesEmma}
       <p class="emma-disables">
-        <i class="fa-solid fa-triangle-exclamation" inert></i>
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
         {localize('MONDARTH-EMMA.Footer.DisablesEmma')}
       </p>
     {/if}
@@ -98,11 +98,11 @@
           if (hypothetical === undefined) modules.reset();
           else hypothetical.reset();
         }}>
-        <i class="fa-solid fa-arrow-rotate-left" inert></i>
+        <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
         {localize('MONDARTH-EMMA.Footer.Reset')}
       </button>
       <button type="button" disabled={!canSave} onclick={save}>
-        <i class="fa-solid fa-floppy-disk" inert></i>
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
         {localize('MONDARTH-EMMA.Footer.Save')}
       </button>
     </div>

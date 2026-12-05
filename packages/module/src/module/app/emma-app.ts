@@ -9,6 +9,7 @@ import { closeSetupReport, closeSetupReports, openSetupReports, showSetupReport 
 import type { DiscardClosingOptions, DiscardQuestion } from '@module/app/confirm-discard';
 import { confirmDiscard } from '@module/app/confirm-discard';
 import { saveModules } from '@module/app/save';
+import { contextMenuEntries } from '@module/foundry/context-menu';
 import { MODULE_ID } from '@module/lib/constants';
 import { log } from '@module/lib/logger';
 import type { View } from '@module/settings';
@@ -305,7 +306,7 @@ function attachIgnoreMenu(content: HTMLElement): void {
   new foundry.applications.ux.ContextMenu(
     content,
     '[data-module-id]',
-    [
+    contextMenuEntries([
       {
         label: 'MONDARTH-EMMA.Ignore.Add',
         icon: '<i class="fa-solid fa-flask-vial"></i>',
@@ -330,7 +331,7 @@ function attachIgnoreMenu(content: HTMLElement): void {
           void askNote(moduleIdOf(target));
         },
       },
-    ],
+    ]),
     { jQuery: false, fixed: true },
   );
 }

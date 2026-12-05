@@ -220,7 +220,7 @@
     else show(event.currentTarget);
   }}>
   {@render badged(chosen)}
-  <i class="fa-solid fa-caret-down" inert></i>
+  <i class="fa-solid fa-caret-down" aria-hidden="true"></i>
 </button>
 
 {#snippet badged(option: VersionOption)}

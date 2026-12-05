@@ -15,6 +15,37 @@ export const WORLD = {
 export const USERS = { gm: 'Gamemaster', player: 'E2E Player' } as const;
 
 /**
+ * The generation of the Foundry build under test, as `compose.yaml` runs it (`FOUNDRY_VERSION`, such as `13.351.0`):
+ * the catalogue's made-up releases are made for it, or for the one before ({@link OLDER}).
+ */
+export const GENERATION = String(Number.parseInt(process.env.FOUNDRY_VERSION ?? '14.368.0', 10));
+
+/** The generation before the one under test: a release made only for it is too old. */
+export const OLDER = String(Number(GENERATION) - 1);
+
+/** The Settings sidebar tab's name: "Settings" in Foundry 14, "Game Settings" in 13. */
+export const SETTINGS_TAB = /^(Game )?Settings$/;
+
+/**
+ * Show the Settings sidebar tab, clicking it as a user would: unlike `Sidebar#changeTab`, a click also expands a collapsed
+ * sidebar. Foundry 13 collapses the sidebar when its active tab is clicked again (14 does not), so the tab is clicked only
+ * when it is not already showing.
+ * @param page - A logged-in page
+ */
+export async function openSettingsTab(page: Page): Promise<void> {
+  const showing = await page.evaluate(
+    () => ui.sidebar?.expanded === true && ui.sidebar.tabGroups.primary === 'settings',
+  );
+  if (!showing) await page.getByRole('tab', { name: SETTINGS_TAB }).click();
+}
+
+/**
+ * The Settings tab's button for the game settings: "Game Settings" in Foundry 14, "Configure Settings" in 13, whose
+ * name begins with its icon's glyph, as Foundry 13 does not hide its icons from assistive technology.
+ */
+export const CONFIGURE_SETTINGS = /(Game|Configure) Settings$/;
+
+/**
  * Log in to the active world and wait until Foundry has finished loading.
  *
  * Locators here follow Foundry's own v14 templates (`templates/setup/parts/join-form.hbs`). The user is typed into a
@@ -26,7 +57,12 @@ export async function joinAs(page: Page, userName: string): Promise<void> {
   // A user stays marked as active for a moment after their previous session closes, and cannot join until then.
   await expect(async () => {
     await page.goto('/join');
-    await page.locator('input[name="username"]').fill(userName);
+    // v14 takes the user's name (`input[name="username"]`); v13 has them chosen from a list (`select[name="userid"]`).
+    const name = page.locator('input[name="username"]');
+    const choice = page.locator('select[name="userid"]');
+    await expect(name.or(choice)).toBeVisible();
+    if (await choice.isVisible()) await choice.selectOption({ label: userName });
+    else await name.fill(userName);
     await page.getByRole('button', { name: 'Join Game Session' }).click();
     await page.waitForURL('**/game', { timeout: 5_000 });
   }).toPass({ timeout: 30_000 });

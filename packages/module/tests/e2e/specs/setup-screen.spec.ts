@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { CATALOGUE, expect, routeCatalogue, test } from '../support/fixtures';
-import { MODULE_TITLE, WORLD } from '../support/foundry';
+import { GENERATION, MODULE_TITLE, WORLD } from '../support/foundry';
 import { EMMA_WINDOW, openSetup, openSetupWithEmma } from '../support/setup-screen';
 
 /** The title of the test world's game system, under which the tree shows the world. */
@@ -55,8 +55,10 @@ test.describe('EMMA on the setup screen', () => {
     const emma = page.locator(EMMA_WINDOW);
     const tree = emma.getByRole('tree', { name: 'Installation' });
 
-    await expect(tree.getByRole('treeitem', { name: /^Foundry VTT 14\./ })).toHaveAttribute('aria-selected', 'true');
-    await expect(emma.getByRole('heading', { name: /^Foundry VTT 14\./ })).toBeVisible();
+    // The build under test, at the top of the tree.
+    const core = new RegExp(`^Foundry VTT ${GENERATION}\\.`);
+    await expect(tree.getByRole('treeitem', { name: core })).toHaveAttribute('aria-selected', 'true');
+    await expect(emma.getByRole('heading', { name: core })).toBeVisible();
     // Worlds are shown under their own row, open at first, and the game system under it.
     await expect(tree.getByRole('treeitem', { name: /^Worlds/ })).toHaveAttribute('aria-expanded', 'true');
     await expect(tree.getByRole('treeitem', { name: new RegExp(`^${SYSTEM_TITLE} `) })).toBeVisible();
