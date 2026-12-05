@@ -40,7 +40,7 @@
   {#if email !== undefined}
     {@const label = format('MONDARTH-EMMA.Drawer.Email', { name })}
     <a class="emma-drawer-contact" href={`mailto:${email}`} aria-label={label} data-tooltip={label}>
-      <i class="fa-solid fa-envelope" inert></i>
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
     </a>
   {/if}
   {#if discord !== undefined}

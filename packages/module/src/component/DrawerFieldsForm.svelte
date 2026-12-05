@@ -59,11 +59,11 @@
       onclick={() => {
         draft.chooseDefaults();
       }}>
-      <i class="fa-solid fa-arrow-rotate-left" inert></i>
+      <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
       {localize('MONDARTH-EMMA.Settings.Fields.Defaults')}
     </button>
     <button type="submit" disabled={saving}>
-      <i class="fa-solid fa-floppy-disk" inert></i>
+      <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
       {localize('MONDARTH-EMMA.Settings.Fields.Save')}
     </button>
   </footer>
