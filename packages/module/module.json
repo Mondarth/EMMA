@@ -3,7 +3,7 @@
   "title": "EMMA - Enhanced Module Manager Application",
   "version": "0.16.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "13",
     "verified": "14"
   },
   "relationships": {

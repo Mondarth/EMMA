@@ -4,13 +4,13 @@
 [![Release](https://github.com/Mondarth/EMMA/actions/workflows/release.yml/badge.svg)](https://github.com/Mondarth/EMMA/actions/workflows/release.yml)
 [![codecov](https://codecov.io/gh/Mondarth/EMMA/branch/dev/graph/badge.svg)](https://codecov.io/gh/Mondarth/EMMA)
 [![Latest release](https://img.shields.io/github/v/release/Mondarth/EMMA)](https://github.com/Mondarth/EMMA/releases/latest)
-[![Foundry VTT version](https://img.shields.io/badge/Foundry%20VTT-v14%2B-ff6400)](https://foundryvtt.com)
+[![Foundry VTT version](https://img.shields.io/badge/Foundry%20VTT-v13%2B-ff6400)](https://foundryvtt.com)
 [![Licence](https://img.shields.io/github/license/Mondarth/EMMA)](LICENSE)
 
 Replaces Foundry's Module Management window with one that is easier to work with, and lets GMs try out other versions
 of Foundry, the game system and their modules before changing anything.
 
-A module for [Foundry VTT](https://foundryvtt.com) version 14 and later. It requires
+A module for [Foundry VTT](https://foundryvtt.com) version 13 and later. It requires
 [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper), which Foundry offers to install with it. Install it from the
 manifest URL:
 

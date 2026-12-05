@@ -4,6 +4,7 @@
  * EMMA's. Hypothetical mode's versions are badged this way, and so, through the setup kit, are the EMMA extension's on
  * the setup screen. Imports nothing of the module but plain values, as the setup kit is built from it.
  */
+import { foundryAvailability } from '@mondarth/emma-core/availability';
 import type { ReleaseCheck, Relationship } from '@mondarth/fvtt-resolver';
 import { isUnavailable } from '@mondarth/fvtt-resolver';
 
@@ -61,8 +62,8 @@ export function releaseBadge(checked: ReleaseCheck, setup: readonly ReleaseCheck
       systems: release.relationships.systems.map(relation => ({ ...related(relation), type: 'system' as const })),
     },
   };
-  // The resolver's verdicts are Foundry's availability codes, as in 14.368.
-  const code = availability as CONST.PACKAGE_AVAILABILITY_CODES;
+  // The resolver numbers its verdicts as Foundry 14 does; Foundry 13 numbers some otherwise, so they go by name.
+  const code = foundryAvailability(availability, CONST.PACKAGE_AVAILABILITY_CODES) as CONST.PACKAGE_AVAILABILITY_CODES;
   const packages = packagesOf(setup);
   const badge =
     release.package.type === 'system'

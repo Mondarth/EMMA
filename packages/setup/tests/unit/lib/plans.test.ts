@@ -111,10 +111,10 @@ describe('createPlanner', () => {
     expect(completion).toMatchObject({ ok: false, hold: { reason: 'inconsistent', world: { id: 'a', title: 'a' } } });
     // In the resolver's words, told of the world and the plan.
     expect(!completion.ok && completion.explanation).toEqual([
-      'Because D&D 5e 6.0.6 is the world’s system exactly when it is installed and STUCK 1.0.0 runs only in D&D 5e ' +
-        '5.9.99 or earlier, D&D 5e 6.0.6 cannot be used with STUCK 1.0.0.',
+      'Because the world’s system is D&D 5e 6.0.6 and STUCK 1.0.0 runs only in D&D 5e 5.9.99 or earlier, ' +
+        'D&D 5e 6.0.6 cannot be used with STUCK 1.0.0.',
       'And because no version of STUCK other than 1.0.0 is available, D&D 5e 6.0.6 cannot be used with STUCK.',
-      'So, because a runs STUCK and the plan has D&D 5e 6.0.6, a cannot keep working. (1)',
+      'So, because a runs STUCK and the plan has D&D 5e 6.0.6, a cannot keep working.',
     ]);
   });
 
@@ -210,7 +210,7 @@ describe('createPlanner', () => {
       explanation: [
         'Because IDLE 3.0.0 depends on Foundry VTT 15 or later and no version of Foundry VTT 15 or later is available, ' +
           'IDLE 3.0.0 cannot be used.',
-        'So, because the plan has IDLE 3.0.0, the plan cannot keep working. (1)',
+        'So, because the plan has IDLE 3.0.0, the plan cannot keep working.',
       ],
     });
     await expect(plans.complete(picks(['module:idle', '9.0.0']))).resolves.toMatchObject({ ok: false });
@@ -781,7 +781,7 @@ describe('a version chosen of a package no recorded world runs', () => {
     expect(both).toMatchObject({ ok: false });
     expect(!both.ok && both.explanation).toEqual([
       'Because KIT 2.0.0 depends on LIB 2.0.0 or later and the plan has KIT 2.0.0, LIB 2.0.0 or later is needed.',
-      'So, because the plan has LIB 1.5.0, the plan cannot keep working. (1)',
+      'So, because the plan has LIB 1.5.0, the plan cannot keep working.',
     ]);
   });
 

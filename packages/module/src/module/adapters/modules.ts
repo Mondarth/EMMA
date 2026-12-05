@@ -125,7 +125,8 @@ export function listInstalledModules(): ModuleEntry[] {
     title: pkg.title,
     version: pkg.version,
     badge: toBadge(pkg.getVersionBadge()),
-    // Foundry's codes are the resolver's, as in 14.368.
+    // Foundry's own code, judged by the resolver's numbers: they differ only from 10 (Foundry 13 has one code fewer),
+    // all of which are unavailable in both, so the judgement is the same.
     ...(isIncompatible(pkg.availability as Availability) && { incompatible: true as const }),
     description: foundry.utils.cleanHTML(pkg.description),
     authors: Array.from(pkg.authors, toAuthor),

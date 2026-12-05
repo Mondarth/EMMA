@@ -34,15 +34,20 @@ describe("a release's badge", () => {
   /**
    * Foundry's own badges, as `foundry.packages` gives them, with what they were asked.
    * @param badge - What each gives
+   * @param codes - `CONST.PACKAGE_AVAILABILITY_CODES`: Foundry 14's, as the resolver numbers its verdicts, unless given
    * @returns The stand-ins
    */
-  function foundryBadges(badge: { type: string; icon?: string; tooltip: string } | null) {
+  function foundryBadges(
+    badge: { type: string; icon?: string; tooltip: string } | null,
+    codes: Readonly<Record<string, number>> = AVAILABILITY,
+  ) {
     const moduleBadge = vi.fn((..._args: unknown[]) => badge);
     const systemBadge = vi.fn((..._args: unknown[]) => badge);
     vi.stubGlobal('foundry', {
       packages: { Module: { getVersionBadge: moduleBadge }, System: { getVersionBadge: systemBadge } },
       utils: { Collection: Map },
     });
+    vi.stubGlobal('CONST', { PACKAGE_AVAILABILITY_CODES: codes });
     return { moduleBadge, systemBadge };
   }
 
@@ -109,6 +114,21 @@ describe("a release's badge", () => {
     });
     expect(systemBadge).toHaveBeenCalledOnce();
     expect(moduleBadge).not.toHaveBeenCalled();
+  });
+
+  // Regression: Foundry 13 numbers its codes from 10 otherwise, so a verdict handed by number named another.
+  test("hands Foundry 13 its own code for EMMA's verdict, or the nearest it has", () => {
+    const v13 = Object.fromEntries(
+      Object.entries(AVAILABILITY)
+        .filter(([name]) => name !== 'REQUIRES_CORE_UPGRADE_UNKNOWN')
+        .map(([name, code]) => [name, name === 'REQUIRES_DEPENDENCY_UPDATE' ? 10 : code]),
+    );
+    const { moduleBadge } = foundryBadges({ type: 'error', tooltip: 'No' }, v13);
+    for (const verdict of [AVAILABILITY.REQUIRES_DEPENDENCY_UPDATE, AVAILABILITY.REQUIRES_CORE_UPGRADE_UNKNOWN]) {
+      const app = checked('module:app', verdict);
+      releaseBadge(app, [app]);
+    }
+    expect(moduleBadge.mock.calls.map(([code]) => code)).toEqual([10, AVAILABILITY.REQUIRES_CORE_UPGRADE_UNSTABLE]);
   });
 
   test('is none where Foundry gives none', () => {

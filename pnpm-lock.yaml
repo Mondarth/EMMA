@@ -251,8 +251,8 @@ importers:
   packages/core:
     dependencies:
       '@mondarth/fvtt-resolver':
-        specifier: 0.11.6
-        version: 0.11.6
+        specifier: 0.11.7
+        version: 0.11.7
 
   packages/extension:
     devDependencies:
@@ -275,8 +275,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@mondarth/fvtt-resolver':
-        specifier: 0.11.6
-        version: 0.11.6
+        specifier: 0.11.7
+        version: 0.11.7
 
   packages/release:
     dependencies:
@@ -300,8 +300,8 @@ importers:
         specifier: 0.6.0
         version: 0.6.0
       '@mondarth/fvtt-resolver':
-        specifier: 0.11.6
-        version: 0.11.6
+        specifier: 0.11.7
+        version: 0.11.7
 
 packages:
 
@@ -745,8 +745,8 @@ packages:
     resolution: {integrity: sha512-wLYAPAoNdIg+1uQGkAIgl77HmlfS9RroyjMv5WKf2FNjWsG8gKEHSeR7LfNo/4SZ1CXsCSmFHAb6rj0eFKnCsw==}
     engines: {node: '>=24'}
 
-  '@mondarth/fvtt-resolver@0.11.6':
-    resolution: {integrity: sha512-BeijDeuEa1Jxd7XbM4UVZp4TCiWkUkpeXm5KychNs2MbitXFq4bMzXmsBvNdWknvskFeLmtIAl8dJF6Df6ReRQ==}
+  '@mondarth/fvtt-resolver@0.11.7':
+    resolution: {integrity: sha512-VrBc8B3e5EB3o+6tGbGF7ro06oClUkCTbijWLHotnLwmo7H6B1xlpYp9MiEYqOiMksY8dmqQYHJMXV/e9wcHAg==}
     engines: {node: '>=24'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -5777,7 +5777,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@mondarth/fvtt-resolver@0.11.6':
+  '@mondarth/fvtt-resolver@0.11.7':
     dependencies:
       '@mondarth/fvtt-package-catalogue-contract': 0.5.0
       zod: 4.6.7

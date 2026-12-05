@@ -2,7 +2,7 @@
  * The only place EMMA reads Foundry VTT's setup screen: the `game` it runs there, an instance of Foundry's `Setup`,
  * which Foundry's types do not describe. Everything else works on the plain values returned here.
  *
- * Checked on Foundry 14.368: the setup screen's `game.view` is `"setup"`, and `game.worlds`, `game.modules` and
+ * Checked on Foundry 14.368 and 13.348: the setup screen's `game.view` is `"setup"`, and `game.worlds`, `game.modules` and
  * `game.systems` are collections of the installed packages, as `foundry.packages` instances. A module's
  * `relationships.systems` and `relationships.requires` are sets of the packages it relates to, each with its `id`.
  * Each package's `toObject()` gives its manifest as Foundry read it, and `manifest` the URL it declares; `game.release`
@@ -135,12 +135,12 @@ export interface SnapshotSpace {
  * **Manage Backups** dialog does before it makes one. The server works it out from every package installed, so it may
  * take a while.
  *
- * The request's action, `checkCreateSnapshotDiskSpace`, is the server's, not a documented API: Foundry 14.368's
+ * The request's action, `checkCreateSnapshotDiskSpace`, is the server's, not a documented API: Foundry 14.368 and 13.348's
  * `SnapshotOperationDialog` sends it through `game.post` and reads `required` and `available` from the answer. This is
  * the one place EMMA sends it; refactor here should Foundry give it an API.
  * @param game - The setup screen's `game`
  * @returns The space
- * @throws {Error} When the answer is not as Foundry 14.368 gives it
+ * @throws {Error} When the answer is not as Foundry 14.368 and 13.348 gives it
  */
 export async function checkSnapshotSpace(game: SetupGame): Promise<SnapshotSpace> {
   const answer = await game.post({ action: 'checkCreateSnapshotDiskSpace' }, { timeoutMs: null });
@@ -165,7 +165,7 @@ export interface CoreUpdateState {
 /**
  * Whether Foundry can update itself in place, from what the server sent the setup screen.
  *
- * Checked on Foundry 14.368: `game.data.coreUpdate.canUpdate` is `!options.noupdate`, and `game.data.options` has the
+ * Checked on Foundry 14.368 and 13.348: `game.data.coreUpdate.canUpdate` is `!options.noupdate`, and `game.data.options` has the
  * `updateChannel` the Update Software form sends. Neither is a documented API.
  * @param game - The setup screen's `game`
  * @returns Whether it can, and the channel; it cannot if the server does not say
@@ -192,13 +192,13 @@ export type CoreTarget =
  * Ask Foundry's updater which build it would install, as the Update Software form's first step does. The server asks
  * Foundry's website, which gives only the newest build on the channel.
  *
- * Checked on Foundry 14.368: the form posts `{ action: "updateCheck", updateChannel, forceUpdate }`; the answer is the
+ * Checked on Foundry 14.368 and 13.348: the form posts `{ action: "updateCheck", updateChannel, forceUpdate }`; the answer is the
  * build's release data (`generation`, `build`, and `flags` that say whether it must be installed by hand), or an
  * `info` or `warn` message key when there is none.
  * @param game - The setup screen's `game`
  * @param channel - The channel
  * @returns The build, or why there is none
- * @throws {Error} When the answer is not as Foundry 14.368 gives it
+ * @throws {Error} When the answer is not as Foundry 14.368 and 13.348 gives it
  */
 export async function checkCoreUpdate(game: SetupGame, channel: string): Promise<CoreTarget> {
   const answer = record(
@@ -221,7 +221,7 @@ export async function checkCoreUpdate(game: SetupGame, channel: string): Promise
  * Start Foundry's updater on the build {@link checkCoreUpdate} found, as the Update Software form's second step does.
  * The server downloads and installs it, then stops, or restarts where it can; the setup screen loses it meanwhile.
  *
- * Checked on Foundry 14.368: the form posts `{ action: "updateDownload", updateChannel, forceUpdate }`, which answers
+ * Checked on Foundry 14.368 and 13.348: the form posts `{ action: "updateDownload", updateChannel, forceUpdate }`, which answers
  * once the download has begun, or with an `error`.
  * @param game - The setup screen's `game`
  * @param channel - The channel, as checked
@@ -249,7 +249,7 @@ function record(value: unknown): Record<string, unknown> {
  * then the setup screen forgets it, and reads what is installed again.
  *
  * FRAGILE: Foundry's `game.uninstallPackage` asks the user itself, so the steps it takes after asking are taken here.
- * Checked on Foundry 14.368: it posts `{ action: "uninstallPackage", type, id }`, which throws if the server refuses;
+ * Checked on Foundry 14.368 and 13.348: it posts `{ action: "uninstallPackage", type, id }`, which throws if the server refuses;
  * then `foundry.packages.PACKAGE_TYPES[type].uninstall(id)` drops the package from `game.data` and from `game.modules`
  * or `game.systems`, and `game.reload()` reads the rest again.
  * @param game - The setup screen's `game`
@@ -270,7 +270,7 @@ export async function uninstallPackage(game: SetupGame, type: 'module' | 'system
  * Lock a game system or module in Foundry, or unlock it, as Foundry's own **Lock** and **Unlock** do: a locked package
  * cannot be updated or uninstalled, by Foundry or by EMMA.
  *
- * FRAGILE: Foundry offers this only from its package menu. Checked on Foundry 14.368: it posts
+ * FRAGILE: Foundry offers this only from its package menu. Checked on Foundry 14.368 and 13.348: it posts
  * `{ action: "lockPackage", type, id, shouldLock }`, which throws if the server refuses, then sets the package's
  * `locked` and renders its package list, `ui.setupPackages`.
  * @param game - The setup screen's `game`
@@ -300,7 +300,7 @@ export async function lockPackage(
  * @param name - The field's name
  * @returns The field, or `undefined` if the value is not an object or function
  */
-function field(value: unknown, name: string): unknown {
+export function field(value: unknown, name: string): unknown {
   return (typeof value === 'object' && value !== null) || typeof value === 'function'
     ? (Reflect.get(value, name) as unknown)
     : undefined;
@@ -339,7 +339,7 @@ export interface ListedPackage {
 /**
  * Read which premium game systems or modules the user owns, from Foundry's listing as its Install dialog reads it,
  * through `game.getPackages`, which asks the server: the one thing about the listing that only Foundry knows. Checked
- * on Foundry 14.368: it answers a `Map` of each package's data by ID, with `protected` for premium content and `owned`
+ * on Foundry 14.368 and 13.348: it answers a `Map` of each package's data by ID, with `protected` for premium content and `owned`
  * for what the user's licence holds, keeps it for the session, and says itself if the server fails, answering an
  * empty map.
  * @param game - The setup screen's `game`
@@ -376,13 +376,13 @@ export interface PackageInstall {
   readonly type: 'module' | 'system';
   readonly id: string;
   readonly manifest: string;
-  /** Whether Foundry asks the user about the package's dependencies after it, by itself. */
+  /** Whether Foundry asks the user about the package's dependencies after it, by itself. Foundry 14 only. */
   readonly dependencies?: boolean;
   /** Whether Foundry says itself that the package was installed, or why not. */
   readonly notify?: boolean;
   /**
    * Called on each tick of the install's progress, with Foundry's packet as the event's `data`: its `step`, such as
-   * `download` or `install`, and its `pct`, how much of that step is done (see `run-step.ts`).
+   * `download` or `install`, and its `pct`, how much of that step is done (see `run-step.ts`). Foundry 14 only.
    */
   readonly onProgress?: (event: Event & { readonly data?: unknown }) => void;
 }
