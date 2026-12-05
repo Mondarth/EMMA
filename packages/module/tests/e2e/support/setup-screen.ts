@@ -19,6 +19,27 @@ export const SETUP_SCRIPT = path.resolve(import.meta.dirname, '../../../../setup
 export const EMMA_WINDOW = '#mondarth-emma-setup';
 
 /**
+ * Dismiss Foundry's tours of the setup screen. Foundry registers them (welcome, backups and others) a few seconds after
+ * the page has loaded, and starts any not yet done; which, and when, differ between 13 and 14. So, once they are
+ * registered, any showing is exited, until none has shown for a while. (Their progress cannot be saved here: on the
+ * setup screen, which has no user, `core.tourProgress` refuses to be set.)
+ * @param page - A page on the setup screen
+ */
+export async function dismissTours(page: Page): Promise<void> {
+  const overlay = page.locator('.tour-overlay');
+  await expect(async () => {
+    const registered = await page.evaluate(() => {
+      foundry.nue.Tour.activeTour?.exit();
+      return game.tours.size;
+    });
+    expect(registered).toBeGreaterThan(0);
+    await expect(overlay).toHaveCount(0);
+    await page.waitForTimeout(2_000);
+    await expect(overlay).toHaveCount(0, { timeout: 0 });
+  }).toPass({ timeout: 30_000 });
+}
+
+/**
  * Log in as the administrator and open the setup screen, returning from the test world first if it is running. The
  * usage-data question and the welcome tour, which Foundry shows a new browser, are dismissed.
  * @param page - The page
@@ -47,15 +68,7 @@ export async function openSetup(page: Page): Promise<void> {
 
   const sharing = page.getByRole('button', { name: 'Decline Sharing' });
   await sharing.click({ timeout: 5_000 }).catch(() => undefined);
-  // Foundry starts its welcome tour a moment after the page has loaded, later on Foundry 13 than on 14, so it is exited
-  // until none has started for a while.
-  const overlay = page.locator('.tour-overlay');
-  await expect(async () => {
-    await page.evaluate(() => foundry.nue.Tour.activeTour?.exit());
-    await expect(overlay).toHaveCount(0);
-    await page.waitForTimeout(1_000);
-    await expect(overlay).toHaveCount(0, { timeout: 0 });
-  }).toPass({ timeout: 15_000 });
+  await dismissTours(page);
 }
 
 /**

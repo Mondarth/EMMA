@@ -2,6 +2,7 @@ import { expect, test as setup } from '@playwright/test';
 
 import { adminKey } from '../support/credentials';
 import { joinAs, MODULE_ID, USERS, waitForReady, WORLD } from '../support/foundry';
+import { dismissTours } from '../support/setup-screen';
 
 /**
  * Take a freshly started Foundry server to a launched world with the module under test enabled.
@@ -37,6 +38,8 @@ setup('prepare the Foundry world', async ({ page }) => {
 
   // 3. Create and launch the world (when the server is still on the setup screen).
   if (new URL(page.url()).pathname.startsWith('/setup')) {
+    // Foundry's tours of the setup screen would cover the world tiles.
+    await dismissTours(page);
     const worldTile = page.locator(`[data-package-id="${WORLD.id}"]`);
     // The world tiles render with the Create World button, after the page loads; count them any sooner and an
     // existing world looks missing.
