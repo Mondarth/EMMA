@@ -235,7 +235,7 @@ export async function signIn(accounts: string, options: SignInOptions): Promise<
     openPage,
     signal,
     fetch: send = globalThis.fetch.bind(globalThis),
-    wait = ms => new Promise(resolve => setTimeout(resolve, ms)),
+    wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms)),
     now = Date.now,
   } = options;
   const codes = await askCodes(accounts, send);
