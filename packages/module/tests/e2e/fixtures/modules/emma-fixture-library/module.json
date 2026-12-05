@@ -3,7 +3,7 @@
   "title": "EMMA Fixture Library",
   "description": "<p>An empty module the <strong>EMMA</strong> end-to-end tests activate and deactivate.</p>",
   "version": "1.0.0",
-  "compatibility": { "minimum": "14", "verified": "14" },
+  "compatibility": { "minimum": "13", "verified": "14" },
   "authors": [{ "name": "EMMA tests", "url": "https://github.com/Mondarth/EMMA" }],
   "manifest": "https://github.com/emma-tests/emma-fixture-library/releases/latest/download/module.json",
   "languages": [

@@ -16,8 +16,17 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const DATA = path.join(ROOT, 'tests/e2e/.data/Data');
+/**
+ * The test server's user data folder: `tests/e2e/.data/Data`, as `compose.yaml` mounts it, or another (`E2E_DATA`), for
+ * a second server, such as one on another Foundry build, that must not share the first's worlds.
+ */
+const DATA = process.env.E2E_DATA ?? path.join(ROOT, 'tests/e2e/.data/Data');
 const FIXTURES = path.join(ROOT, 'tests/e2e/fixtures/modules');
+/**
+ * The Foundry build the test server runs, as `compose.yaml` takes it (`FOUNDRY_VERSION`, such as `13.351.0`), without
+ * its patch: the worlds made here are marked as made on it, so that it opens them.
+ */
+const CORE_VERSION = (process.env.FOUNDRY_VERSION ?? '14.368').split('.').slice(0, 2).join('.');
 const STORE = path.join(ROOT, 'tests/e2e/store');
 
 interface PinnedPackage {
@@ -134,9 +143,9 @@ function installStore(): void {
       id: world.id,
       title: world.title,
       system: system.id,
-      coreVersion: '14.368',
+      coreVersion: CORE_VERSION,
       systemVersion: system.version,
-      compatibility: { minimum: '14', verified: '14.368' },
+      compatibility: { minimum: '13', verified: CORE_VERSION },
     };
     fs.writeFileSync(path.join(folder, 'world.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     const record = {

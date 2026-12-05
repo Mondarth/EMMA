@@ -47,7 +47,15 @@ export async function openSetup(page: Page): Promise<void> {
 
   const sharing = page.getByRole('button', { name: 'Decline Sharing' });
   await sharing.click({ timeout: 5_000 }).catch(() => undefined);
-  await page.evaluate(() => foundry.nue.Tour.activeTour?.exit());
+  // Foundry starts its welcome tour a moment after the page has loaded, later on Foundry 13 than on 14, so it is exited
+  // until none has started for a while.
+  const overlay = page.locator('.tour-overlay');
+  await expect(async () => {
+    await page.evaluate(() => foundry.nue.Tour.activeTour?.exit());
+    await expect(overlay).toHaveCount(0);
+    await page.waitForTimeout(1_000);
+    await expect(overlay).toHaveCount(0, { timeout: 0 });
+  }).toPass({ timeout: 15_000 });
 }
 
 /**
