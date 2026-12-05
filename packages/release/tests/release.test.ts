@@ -20,6 +20,8 @@ function quiet(): NodeJS.WriteStream {
       done();
     },
   });
+  // semantic-release's types ask for a terminal's stream, but it only writes to it, which any writable takes.
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- see above
   return stream as NodeJS.WriteStream;
 }
 

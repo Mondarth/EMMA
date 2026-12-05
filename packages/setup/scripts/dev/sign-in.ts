@@ -60,7 +60,7 @@ export async function devSignIn(options: DevSignInOptions): Promise<DevSignInEnd
     log = line => {
       console.info(line);
     },
-    wait = ms => new Promise(resolve => setTimeout(resolve, ms)),
+    wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms)),
     now = Date.now,
   } = options;
   const client = { client_id: 'emma-extension' };
