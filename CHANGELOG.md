@@ -1,3 +1,14 @@
+## [0.17.0](https://github.com/Mondarth/EMMA/compare/v0.16.0...v0.17.0) (2026-12-05)
+
+### Features
+
+* **module:** run on Foundry VTT 13 as well as 14 ([e4c1715](https://github.com/Mondarth/EMMA/commit/e4c1715403ffc9e3da45e6063e3ce03a4fde0c43))
+
+### Bug Fixes
+
+* **module:** keep icons out of the names of buttons on Foundry VTT 13 ([4ee63e2](https://github.com/Mondarth/EMMA/commit/4ee63e2d06df758d0057ab2d435685fe8f259214))
+* **module:** show the hypothetical mode menu on Foundry VTT 13 ([02ac341](https://github.com/Mondarth/EMMA/commit/02ac341aaa02874f02022df6c7712685deb9600c))
+
 ## [0.16.0](https://github.com/Mondarth/EMMA/compare/v0.15.0...v0.16.0) (2026-11-24)
 
 ### Features
