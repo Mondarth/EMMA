@@ -5,7 +5,7 @@
  * private `openApp` action (`Settings.#onOpenApp`, which switches on the button's `data-app`). Rather than patch that
  * private handler, this listens for clicks on the Settings tab's element in the capture phase, which runs before
  * ApplicationV2's own click delegation on the same element, and stops the event there. It depends only on the
- * button's markup (`data-action="openApp" data-app="modules"`, Foundry 14.368), which the end-to-end tests check.
+ * button's markup (`data-action="openApp" data-app="modules"`, Foundry 14.368 and 13.348), which the end-to-end tests check.
  */
 import { openEmma } from '@module/app/emma-app';
 import { log } from '@module/lib/logger';

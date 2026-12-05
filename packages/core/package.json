@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./availability": "./src/availability.ts",
     "./world-record": "./src/world-record.ts",
     "./obscure": "./src/obscure.ts",
     "./catalogue-relay": "./src/catalogue-relay.ts",
