@@ -1,7 +1,7 @@
 /**
  * Puts EMMA's button in the setup screen's menu, beside Foundry's own (Configure, Update, Backups…).
  *
- * The menu is Foundry's `SetupMenu` application (Foundry 14.368), which replaces its buttons each time it renders. So
+ * The menu is Foundry's `SetupMenu` application (Foundry 14.368 and 13.348), which replaces its buttons each time it renders. So
  * the button is added again on each `renderSetupMenu` hook, into the menu's buttons part
  * (`[data-application-part="buttons"]`), and at once if the menu is already showing.
  */

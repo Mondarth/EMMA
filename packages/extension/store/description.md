@@ -14,7 +14,7 @@ if you want, what they recommend.
 
 WHAT YOU NEED
 
-• A Foundry VTT server, version 14 or later, and its administrator password.
+• A Foundry VTT server, version 13 or later, and its administrator password.
 • A Mondarth account and an EMMA subscription, through Patreon or bought from Mondarth's accounts, to find updates and
 packages to install in EMMA's package catalogue. The installation tree works without one.
 • The EMMA module, free on Foundry's package listing, active in the worlds you want EMMA to know in detail.
