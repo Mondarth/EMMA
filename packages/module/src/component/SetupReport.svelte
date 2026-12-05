@@ -148,7 +148,7 @@
 
   {#if warning !== null}
     <p class="emma-report-warning" role="note">
-      <i class="fa-solid fa-triangle-exclamation" inert></i>
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       {warning}
     </p>
   {/if}
@@ -179,7 +179,7 @@
       <h3 id={`${uid}-check`}>{localize('MONDARTH-EMMA.Report.Check.Heading')}</h3>
       <p class="emma-report-setup">{setupSummary(check.setup)}</p>
       <p class={['emma-report-verdict', check.valid ? 'valid' : 'invalid']}>
-        <i class={['fa-solid', check.valid ? 'fa-circle-check' : 'fa-circle-xmark']} inert></i>
+        <i class={['fa-solid', check.valid ? 'fa-circle-check' : 'fa-circle-xmark']} aria-hidden="true"></i>
         {localize(check.valid ? 'MONDARTH-EMMA.Report.Check.Valid' : 'MONDARTH-EMMA.Report.Check.Invalid')}
       </p>
       {#if check.modules.length === 0}
@@ -223,19 +223,19 @@
       <p class="emma-report-setup">{setupSummary(check.setup)}</p>
       {#if failed}
         <p class="emma-report-verdict invalid">
-          <i class="fa-solid fa-triangle-exclamation" inert></i>
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           {localize('MONDARTH-EMMA.Report.Solve.Failed')}
         </p>
       {:else if solved === null}
         <p role="status">
-          <i class="fa-solid fa-spinner fa-spin" inert></i>
+          <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
           {localize('MONDARTH-EMMA.Report.Solve.Loading')}
         </p>
       {:else}
         {@const { solution, unloaded } = solved}
         {#if solution.kind === 'found'}
           <p class="emma-report-verdict valid">
-            <i class="fa-solid fa-circle-check" inert></i>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
             {localize('MONDARTH-EMMA.Report.Solve.Found')}
             {localize(
               solution.changes.length === 0
@@ -252,7 +252,7 @@
           {/if}
         {:else if solution.kind === 'none'}
           <p class="emma-report-verdict invalid">
-            <i class="fa-solid fa-circle-xmark" inert></i>
+            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
             {localize('MONDARTH-EMMA.Report.Solve.None')}
           </p>
           <ul class="emma-report-explanation">

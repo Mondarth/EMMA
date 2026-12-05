@@ -20,16 +20,18 @@
 
 <!-- A version not on Foundry's package listing carries a flask, as work not yet released there. -->
 {#snippet unlistedMark()}
-  {#if unlisted}<i class="fa-solid fa-flask fa-fw emma-unlisted" inert></i>{/if}
+  {#if unlisted}<i class="fa-solid fa-flask fa-fw emma-unlisted" aria-hidden="true"></i>{/if}
 {/snippet}
 
 {#if badge === null}
-  <span class="emma-version" data-tooltip={unlisted ? localize('Update.Unlisted') : undefined}
-    >{version}{@render unlistedMark()}{#if unlisted}<span class="emma-badge-text">{localize('Update.Unlisted')}</span
-      >{/if}</span>
+  <span class="emma-version" data-tooltip={unlisted ? localize('Update.Unlisted') : undefined}>
+    {version}{@render unlistedMark()}{#if unlisted}<span class="emma-badge-text">
+        {localize('Update.Unlisted')}
+      </span>{/if}
+  </span>
 {:else}
   <span class={['emma-version', 'emma-badge', badge.type]} data-tooltip-html={badge.tooltip}>
-    <i class={[badge.icon, 'fa-fw']} inert></i>
+    <i class={[badge.icon, 'fa-fw']} aria-hidden="true"></i>
     {version}
     {@render unlistedMark()}
     <span class="emma-badge-text">{badge.text}</span>

@@ -89,7 +89,7 @@ What the extension collects, that is, sends off the user's device, as the dashbo
 
 The dashboard's test instructions, for its reviewers:
 
-> EMMA runs only on the setup screen (`/setup`) of a self-hosted Foundry VTT server, version 14 or later, once
+> EMMA runs only on the setup screen (`/setup`) of a self-hosted Foundry VTT server, version 13 or later, once
 > activated there from the toolbar button; it needs the server's administrator password, and finding updates needs a
 > signed-in account with an EMMA subscription (from the options page). Either:
 >

@@ -109,7 +109,9 @@
       versions={() => versions.platformVersionsOf(part)}
       onChoose={(chosen: string) => {
         versions.choosePlatform(part, chosen);
-      }}>{text}</VersionPicker>
+      }}>
+      {text}
+    </VersionPicker>
   {:else}
     <button type="button" aria-label={label} data-tooltip={label}>{text}</button>
   {/if}

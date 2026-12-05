@@ -552,7 +552,7 @@ describe('solveReport', () => {
           "kind": "none",
           "lines": [
             "Because future 1.0.0 depends on Foundry VTT 14.369 or later and no version of future other than 1.0.0 is available, future needs Foundry VTT 14.369 or later.",
-            "So, because the requirements need future and Foundry VTT 14.368 is pinned, the requirements cannot be met. (1)",
+            "So, because the requirements need future and Foundry VTT 14.368 is pinned, the requirements cannot be met.",
           ],
         },
         "unloaded": [],

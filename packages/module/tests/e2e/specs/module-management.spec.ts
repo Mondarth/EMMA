@@ -1,7 +1,16 @@
 import type { Page } from '@playwright/test';
 
 import { CATALOGUE, CATALOGUE_KEY, expect, routeCatalogue, test } from '../support/fixtures';
-import { joinAs, MODULE_ID, MODULE_TITLE, USERS } from '../support/foundry';
+import {
+  CONFIGURE_SETTINGS,
+  GENERATION,
+  joinAs,
+  MODULE_ID,
+  MODULE_TITLE,
+  OLDER,
+  openSettingsTab,
+  USERS,
+} from '../support/foundry';
 
 const EMMA_TITLE = 'EMMA - module management';
 const EMMA_WINDOW = `#${MODULE_ID}-app`;
@@ -14,8 +23,7 @@ const REPORTS = 'Reports on the setup chosen';
  * @returns The button
  */
 async function moduleManagementButton(page: Page) {
-  // Click the tab as a user would: unlike `Sidebar#changeTab`, a click also expands a collapsed sidebar.
-  await page.getByRole('tab', { name: 'Settings', exact: true }).click();
+  await openSettingsTab(page);
   const button = page.locator('#settings [data-action="openApp"][data-app="modules"]');
   await expect(button).toBeVisible();
   return button;
@@ -345,8 +353,8 @@ test.describe('Choosing the details drawers show', () => {
   });
 
   test('closing the menu with the choice changed and not saved asks first', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Settings', exact: true }).click();
-    await page.getByRole('button', { name: 'Game Settings' }).click();
+    await openSettingsTab(page);
+    await page.getByRole('button', { name: CONFIGURE_SETTINGS }).click();
     const settings = page.locator('#settings-config');
     await settings.getByRole('button', { name: MODULE_TITLE }).click();
     await settings.getByRole('button', { name: 'Choose details' }).click();
@@ -382,7 +390,7 @@ test.describe('Choosing the details drawers show', () => {
     await expect(drawer.getByText('Authors', { exact: true })).toBeVisible();
     await expect(drawer.getByText('Links', { exact: true })).toHaveCount(0);
 
-    await page.getByRole('button', { name: 'Game Settings' }).click();
+    await page.getByRole('button', { name: CONFIGURE_SETTINGS }).click();
     const settings = page.locator('#settings-config');
     await settings.getByRole('button', { name: MODULE_TITLE }).click();
     await settings.getByRole('button', { name: 'Choose details' }).click();
@@ -925,7 +933,7 @@ test.describe('Hypothetical versions', () => {
   const EMMA_PLAN = 'https://files.e2e.test/mondarth-emma/9.9.0/module.json';
 
   /**
-   * A release as the catalogue gives it, loaded from a manifest of its own, verified with Foundry 14.
+   * A release as the catalogue gives it, loaded from a manifest of its own, verified with the Foundry under test.
    * @param id - The module's ID
    * @param version - Its version
    * @param more - What else differs
@@ -934,7 +942,7 @@ test.describe('Hypothetical versions', () => {
   function release(id: string, version: string, more: Record<string, unknown> = {}) {
     return {
       version,
-      compatibility: { minimum: '14', verified: '14' },
+      compatibility: { minimum: GENERATION, verified: GENERATION },
       relationships: { requires: [], systems: [], conflicts: [], recommends: [] },
       protected: false,
       origin: `https://files.e2e.test/${id}/${version}/module.json`,
@@ -984,7 +992,7 @@ test.describe('Hypothetical versions', () => {
 
   test.beforeEach(async ({ page }) => {
     // The releases are made up. EMMA's are newer than any it has, so none is the version installed, and run only on
-    // Foundry 13, so they cannot be used here; the catalogue could not list all of EMMA's sources. The library's are
+    // the Foundry before the one under test, so they cannot be used here; the catalogue could not list all of EMMA's sources. The library's are
     // one older and one newer than the fixture's 1.0.0.
     await catalogueHolds(
       page,
@@ -993,7 +1001,7 @@ test.describe('Hypothetical versions', () => {
           {
             id: MODULE_ID,
             releases: ['9.9.0', '9.8.0'].map(version =>
-              release(MODULE_ID, version, { compatibility: { minimum: '13', verified: '13', maximum: '13' } }),
+              release(MODULE_ID, version, { compatibility: { minimum: OLDER, verified: OLDER, maximum: OLDER } }),
             ),
           },
           { id: LIBRARY.id, releases: ['0.9.0', '2.0.0'].map(version => release(LIBRARY.id, version)) },
@@ -1026,7 +1034,7 @@ test.describe('Hypothetical versions', () => {
     const options = list.getByRole('option');
     // The installed version is on the button, so is left out.
     await expect(options).toHaveText([/^\s*9\.9\.0/, /^\s*9\.8\.0/]);
-    // They run only on Foundry 13.
+    // They run only on the Foundry before the one under test.
     await expect(options.first().locator('.emma-badge')).toHaveClass(/error/);
     await expect(
       emma.getByRole('status', { name: new RegExp(`^Not every version could be looked up for: .*${MODULE_TITLE}`) }),
@@ -1099,7 +1107,7 @@ test.describe('Hypothetical versions', () => {
         {
           id: MODULE_ID,
           releases: [
-            release(MODULE_ID, '9.9.0', { compatibility: { minimum: '13', verified: '13', maximum: '13' } }),
+            release(MODULE_ID, '9.9.0', { compatibility: { minimum: OLDER, verified: OLDER, maximum: OLDER } }),
             release(MODULE_ID, installed, { versionManifest: ownManifest }),
           ],
         },
@@ -1142,7 +1150,7 @@ test.describe('Hypothetical versions', () => {
     await expect(checkWindow.getByRole('region', { name: 'Check of the setup chosen' })).toContainText(
       'Every package can be used in this setup.',
     );
-    // EMMA 9.9.0 runs only on Foundry 13, so it is not taken.
+    // EMMA 9.9.0 runs only on the Foundry before the one under test, so it is not taken.
     await expect(updateWindow.getByRole('region', { name: /^Best versions of the active modules/ })).toContainText(
       'The best versions are found. Every active module is already at its best version.',
     );
@@ -1333,8 +1341,8 @@ test.describe('Settings', () => {
    * @returns The Game Settings window
    */
   async function openEmmaSettings(page: Page) {
-    await page.getByRole('tab', { name: 'Settings', exact: true }).click();
-    await page.getByRole('button', { name: 'Game Settings' }).click();
+    await openSettingsTab(page);
+    await page.getByRole('button', { name: CONFIGURE_SETTINGS }).click();
     const settings = page.locator('#settings-config');
     await settings.getByRole('button', { name: MODULE_TITLE }).click();
     return settings;

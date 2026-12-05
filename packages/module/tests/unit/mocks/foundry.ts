@@ -1,5 +1,6 @@
 import type { Mock } from 'vitest';
 import { vi } from 'vitest';
+import { AVAILABILITY } from '@mondarth/fvtt-resolver';
 
 type AnyHookFunction = (...args: never[]) => unknown;
 
@@ -510,16 +511,19 @@ export function createFoundryNamespaceMock() {
 export interface FoundryMockOptions extends GameMockOptions {
   /** Value of `CONFIG.debug.hooks`. */
   debugHooks?: boolean;
+  /** `CONST.PACKAGE_AVAILABILITY_CODES`: Foundry 14's, as the resolver numbers its verdicts, unless given. */
+  availabilityCodes?: Readonly<Record<string, number>>;
 }
 
 /**
- * Install mock Foundry globals (`foundry`, `Hooks`, `game`, `ui`, `CONFIG`, `libWrapper`, `ChatMessage`) for the current test.
+ * Install mock Foundry globals (`foundry`, `Hooks`, `game`, `ui`, `CONFIG`, `CONST`, `libWrapper`, `ChatMessage`) for the
+ * current test.
  * Undo with `vi.unstubAllGlobals()`.
  * @param options - Initial state
  * @returns Handles to the installed mocks
  */
 export function installFoundryMocks(options: FoundryMockOptions = {}) {
-  const { debugHooks = false, ...gameOptions } = options;
+  const { debugHooks = false, availabilityCodes = AVAILABILITY, ...gameOptions } = options;
   const hooks = createHooksMock();
   const game = createGameMock(gameOptions);
   // Typed with Vitest's public `Mock`: inferred, the type names a Vitest-internal file and cannot be emitted.
@@ -534,6 +538,7 @@ export function installFoundryMocks(options: FoundryMockOptions = {}) {
   vi.stubGlobal('game', game);
   vi.stubGlobal('ui', ui);
   vi.stubGlobal('CONFIG', config);
+  vi.stubGlobal('CONST', { PACKAGE_AVAILABILITY_CODES: availabilityCodes });
   // libWrapper, which only records the wrappers registered.
   const wrappers = { register: vi.fn((..._args: Parameters<libWrapper.Api['register']>) => 1) };
   vi.stubGlobal('libWrapper', wrappers);

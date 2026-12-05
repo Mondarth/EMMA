@@ -3,7 +3,7 @@
  * there, so that nothing changes behind EMMA's back.
  *
  * FRAGILE: Foundry offers no public way to do this, and libWrapper, a module, is not loaded on the setup screen. So, as
- * checked on Foundry 14.368:
+ * checked on Foundry 14.368 and 13.348:
  * - clicks on the **Install**, **Update** and **Update All** buttons are stopped in the capture phase, before Foundry's
  *   own handlers on the same page run. This depends on the buttons' `data-action`;
  * - so are clicks on **Lock** and **Unlock** in the package menu of a game system or module. The menu marks them by
@@ -53,7 +53,7 @@ export const QUIET_CLASS = 'mondarth-emma-quiet';
 /**
  * Greys out the guarded buttons while the guard is on, and hides Foundry's progress bars while EMMA works. FRAGILE:
  * Foundry 14 draws its bars for installs, snapshots and backups into `#progress` at the top of the setup screen's
- * package tabs (`SetupPackages#getProgressBar`, checked on Foundry 14.368).
+ * package tabs (`SetupPackages#getProgressBar`, checked on Foundry 14.368 and 13.348).
  */
 const STYLE =
   `body.${GUARDED_CLASS} :is(${BUTTONS}) { opacity: 0.4; cursor: not-allowed; }\n` +

@@ -180,7 +180,7 @@
   {:else}
     {@render children()}
   {/if}
-  <i class="fa-solid fa-caret-down" inert></i>
+  <i class="fa-solid fa-caret-down" aria-hidden="true"></i>
 </button>
 
 <!-- Clicks and keys in the list stay in it, as the list's own handlers stop keys: in the DOM it sits inside the module's row. -->

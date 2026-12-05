@@ -2,7 +2,7 @@
  * Runs a task before the user leaves the world by Foundry's own ways out: **Log Out** and **Return to Setup**.
  *
  * FRAGILE: Foundry fires no hook before either. The main menu and the Settings sidebar call the public
- * `Game#logOut` and `Game#shutDown` (Foundry 14.368), so those are wrapped with libWrapper, and the task runs before
+ * `Game#logOut` and `Game#shutDown` (Foundry 14.368 and 13.348), so those are wrapped with libWrapper, and the task runs before
  * them. Closing the browser tab, losing the connection, or stopping the server is not seen.
  */
 import { MODULE_ID } from '@module/lib/constants';

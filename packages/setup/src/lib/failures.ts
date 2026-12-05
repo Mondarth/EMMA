@@ -2,8 +2,9 @@
  * What to suggest when an install fails, from what Foundry answered. Foundry 14's downloader reports a download that
  * fails as "An unexpected error occurred when downloading file <url>: <reason>" when the host refuses it, or "The
  * download of <url> failed: <reason>" when it breaks off, the reason being the host's status text, such as "Too Many
- * Requests" (checked on Foundry 14.368, `dist/files/downloader.mjs` and `common/utils/http.mjs`). Anything else, such
- * as a manifest that gives another version, keeps the manifest hint.
+ * Requests" (checked on Foundry 14.368, `dist/files/downloader.mjs` and `common/utils/http.mjs`). Foundry 13 (13.348)
+ * has only the first, so a download that breaks off there keeps the manifest hint, as anything else does, such as a
+ * manifest that gives another version.
  */
 import { format, localize } from './i18n';
 

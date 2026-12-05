@@ -60,8 +60,9 @@
             title={recommendation.title}
             link={{ kind: 'module', module: recommendation.key.slice(recommendation.key.indexOf(':') + 1) }}
             {onOpen} />
-          <span class="emma-recommends-state"
-            >{localize(recommendation.installed ? 'Module.same' : 'Module.missing')}</span>
+          <span class="emma-recommends-state">
+            {localize(recommendation.installed ? 'Module.same' : 'Module.missing')}
+          </span>
           {#if recommendation.rejected !== undefined}
             {@render rejected(recommendation.rejected)}
           {/if}

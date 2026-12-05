@@ -37,7 +37,7 @@
   }}
   onkeydown={onKeydown}>
   <!-- In its own element: Foundry resets the font of buttons, so icon classes on the button itself show no icon. -->
-  <i class={['fa-solid', 'fa-fw', expanded ? 'fa-caret-down' : 'fa-caret-right']} inert></i>
+  <i class={['fa-solid', 'fa-fw', expanded ? 'fa-caret-down' : 'fa-caret-right']} aria-hidden="true"></i>
 </button>
 
 <style>

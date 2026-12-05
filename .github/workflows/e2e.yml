@@ -18,10 +18,13 @@ permissions:
 env:
   # The exact Foundry VTT build under test. Keep in step with tests/e2e/compose.yaml and .foundryvtt/.env.
   FOUNDRY_VERSION: 14.368.0
+  # The oldest generation EMMA supports, tested in Chromium alone. Keep in step with the matrix's.
+  FOUNDRY_VERSION_13: 13.351.0
 
 jobs:
   e2e:
-    name: Playwright (${{ matrix.browser }})
+    # The Foundry 14 jobs keep their names; the Foundry 13 one says so.
+    name: Playwright (${{ matrix.browser }}${{ matrix.foundry != '14.368.0' && format(', Foundry {0}', matrix.foundry) || '' }})
     # Pull requests from forks have no access to the Foundry licence secrets.
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
@@ -35,7 +38,16 @@ jobs:
           - chromium
           - firefox
           - webkit
+        # The exact build each job tests: Foundry 14's in each browser, and Foundry 13's in Chromium. Keep in step
+        # with FOUNDRY_VERSION and FOUNDRY_VERSION_13 above, which the pull request comment names (a job's env cannot
+        # read the workflow's).
+        foundry:
+          - 14.368.0
+        include:
+          - browser: chromium
+            foundry: 13.351.0
     env:
+      FOUNDRY_VERSION: ${{ matrix.foundry }}
       FOUNDRY_USERNAME: ${{ secrets.FOUNDRY_USERNAME }}
       FOUNDRY_PASSWORD: ${{ secrets.FOUNDRY_PASSWORD }}
       FOUNDRY_LICENSE_KEY: ${{ secrets.FOUNDRY_LICENSE_KEY }}
@@ -74,7 +86,8 @@ jobs:
           path: |
             packages/module/tests/e2e/.data/Data/systems
             packages/module/tests/e2e/.data/Data/modules
-          key: foundry-packages-${{ hashFiles('packages/module/scripts/e2e/install-packages.ts', 'packages/module/tests/e2e/fixtures/modules/**') }}
+          # The worlds made are marked as made on the build tested, so each build has its own.
+          key: foundry-packages-${{ env.FOUNDRY_VERSION }}-${{ hashFiles('packages/module/scripts/e2e/install-packages.ts', 'packages/module/tests/e2e/fixtures/modules/**') }}
 
       - name: Install the pinned system and module
         run: pnpm run e2e:packages
@@ -108,7 +121,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-${{ matrix.browser }}
+          name: playwright-report-${{ matrix.browser }}-foundry-${{ matrix.foundry }}
           path: |
             packages/module/tests/e2e/playwright-report/
             packages/module/tests/e2e/test-results/
@@ -141,9 +154,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ "$RESULT" = "success" ]; then
-            body="✅ End-to-end tests passed in Chromium, Firefox and WebKit against Foundry VTT ${FOUNDRY_VERSION}."
+            body="✅ End-to-end tests passed in Chromium, Firefox and WebKit against Foundry VTT ${FOUNDRY_VERSION}, and in Chromium against ${FOUNDRY_VERSION_13}."
           else
-            body="❌ End-to-end tests finished with result: ${RESULT} (Foundry VTT ${FOUNDRY_VERSION})."
+            body="❌ End-to-end tests finished with result: ${RESULT} (Foundry VTT ${FOUNDRY_VERSION} and ${FOUNDRY_VERSION_13})."
           fi
           gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
             --edit-last --create-if-none \

@@ -27,7 +27,9 @@
     aria-label={format('Tree.Show', { title })}
     onclick={() => {
       onOpen(link);
-    }}>{title}</button>
+    }}>
+    {title}
+  </button>
 {/if}
 
 <style>

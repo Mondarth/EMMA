@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../support/fixtures';
-import { joinAs, MODULE_ID, USERS, WORLD } from '../support/foundry';
+import { joinAs, MODULE_ID, openSettingsTab, USERS, WORLD } from '../support/foundry';
 
 /** Where Foundry serves the world record, which anyone may read, in a world or not. */
 const RECORD_URL = `/worlds/${WORLD.id}/mondarth-emma.json`;
@@ -69,7 +69,7 @@ test('logging out brings the world record up to date first', async ({ page }) =>
   try {
     await setSavedActive(page, FIXTURE, true);
 
-    await page.getByRole('tab', { name: 'Settings', exact: true }).click();
+    await openSettingsTab(page);
     await page.getByRole('button', { name: 'Log Out' }).click();
     await loggedOut(page);
 

@@ -33,8 +33,8 @@ describe('SplitView', () => {
 
     const [inactive, active] = screen.getAllByRole('treegrid');
     const deactivate = screen.getByRole('button', { name: 'MONDARTH-EMMA.Split.Deactivate' });
-    expect(inactive).toHaveAccessibleName(expect.stringMatching(new RegExp(`^${INACTIVE}`)));
-    expect(active).toHaveAccessibleName(expect.stringMatching(new RegExp(`^${ACTIVE}`)));
+    expect(inactive).toHaveAccessibleName(new RegExp(`^${INACTIVE}`));
+    expect(active).toHaveAccessibleName(new RegExp(`^${ACTIVE}`));
     expect(inactive?.compareDocumentPosition(deactivate)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(deactivate.compareDocumentPosition(active as Node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(titles(INACTIVE)).toEqual(['Dice So Nice!', 'EMMA']);

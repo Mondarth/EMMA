@@ -57,7 +57,7 @@ in its manifest (`scripts/manifest.ts`), and AMO's review holds it to it:
 > user signs in with a device code, from the options page. The catalogue needs a subscription; without one, EMMA shows
 > the installation but finds no updates.
 >
-> To try it, it needs a Foundry VTT server (version 14 or later) and its administrator password. Either:
+> To try it, it needs a Foundry VTT server (version 13 or later) and its administrator password. Either:
 >
 > - on request, we set up a server for the review, and an account with a subscription, for as long as the review
 >   needs them; or
