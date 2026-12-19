@@ -2,7 +2,7 @@
 
 The repository releases two of its packages, each on its own: the Foundry VTT module and the browser extension. Each
 has its own versions, tags, changelog and GitHub releases, made by semantic-release from the commits that change it.
-The *Release* workflow releases both on every push to `main` (see {doc}`workflow`); nothing in a release is done by
+The *Release* workflow releases both on every push to `main` (see [](workflow.md)); nothing in a release is done by
 hand.
 
 ## The release streams
@@ -62,7 +62,7 @@ Commits that change only files outside every package, such as the root `package.
 documentation, are released with neither. That suits the commit types they usually have (`build`, `ci`, `docs`),
 which release nothing anyway. A merge commit changes no folder of its own: the commits it merges are counted instead.
 
-The version follows from the commits that count, as in {doc}`workflow`: `fix` → patch, `feat` → minor, `!` or
+The version follows from the commits that count, as in [](workflow.md): `fix` → patch, `feat` → minor, `!` or
 `BREAKING CHANGE:` → major. A merge to `main` may release the module, the extension, both or neither.
 
 ### Why the extension's releases are pre-releases
@@ -85,6 +85,7 @@ alone does not take them.
 They can be taken by hand too, at any ref, from the **Store screenshots** workflow's **Run workflow**: they are then
 the run's `store-screenshots` artifact, and attached to nothing.
 
+(submitting-the-extension-to-addonsmozillaorg)=
 ### Submitting the extension to addons.mozilla.org
 
 Each release of the extension submits its Firefox build to addons.mozilla.org (AMO) as a **listed** version, for

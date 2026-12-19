@@ -39,7 +39,7 @@ required checks have passed. Only the release App may bypass them, to push the r
 3. The *Release* workflow takes over: nothing in a release is done by hand.
 
 The repository releases the module and the browser extension each on its own, from the commits that change it (see
-{doc}`releases`). The commits since a package's last release decide its version:
+[](releases.md)). The commits since a package's last release decide its version:
 
 | Commit                                                              | Release |
 | ------------------------------------------------------------------- | ------- |
@@ -97,7 +97,7 @@ Runs on every push to `main`:
 
 1. **CI**: the whole of Dev CI. Nothing is released unless it passes.
 2. **Semantic release**, with a token from the release App, releases each package from the commits that change it (see
-   {doc}`releases`). First **the module**:
+   [](releases.md)). First **the module**:
    1. on the very first run, tags the first commit `v0.0.0`, so that versions start at `0.x` (see `CONTRIBUTING.md`);
    2. works out the next version from the commits since the last `v*` tag, and stops if none warrants a release;
    3. writes the release notes and `CHANGELOG.md`;
@@ -109,7 +109,7 @@ Runs on every push to `main`:
    Then **the browser extension**, in the same way, from the commits since the last `extension-v*` tag: its notes go
    into `packages/extension/CHANGELOG.md`, `packages/extension/scripts/release/package.ts` stamps the version into its
    `package.json`, builds and checks it and packages the Chromium and Firefox builds (the Firefox build signed by
-   Mozilla, given the `AMO_` secrets; see {doc}`github-setup`), and the release commit `chore(release): extension
+   Mozilla, given the `AMO_` secrets; see [](github-setup.md)), and the release commit `chore(release): extension
    <version> [skip ci]` is tagged `extension-v<version>`. Its GitHub release is a pre-release.
 3. If either package was released, in parallel:
    - **Publish documentation** builds the site from `main` and deploys it to GitHub Pages.

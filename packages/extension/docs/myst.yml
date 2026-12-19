@@ -1,0 +1,17 @@
+# mystmd's configuration for EMMA browser extension: its contents (project.toc), each page listed, the first its home; and
+# the toolchain image's site template and Mondarth's plugins, which its build needs. The set's own, to add to.
+version: 1
+project:
+  title: "EMMA browser extension"
+  plugins:
+    - /opt/mondarth/plugins/mondarth.mjs
+  toc:
+    - file: "index.md"
+    - file: "extension.md"
+    - file: "alpha.md"
+      hidden: true
+site:
+  template: /opt/mondarth/theme
+  options:
+    # Each page's address keeps its folders: developer/setup.md is developer/setup/.
+    folders: true

@@ -122,8 +122,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.6.1)(supports-color@7.2.0))
       '@mondarth/create-docs':
-        specifier: ^0.4.0
-        version: 0.4.0
+        specifier: ^1.0.0
+        version: 1.0.0
       '@mondarth/emma-release':
         specifier: workspace:*
         version: link:packages/release
@@ -195,7 +195,7 @@ importers:
         version: 3.24.1(eslint@10.15.0(jiti@2.6.1)(supports-color@7.2.0))(svelte@5.57.3(@typescript-eslint/types@8.71.1))
       fvtt-types:
         specifier: github:League-of-Foundry-Developers/foundry-vtt-types#main
-        version: '@league-of-foundry-developers/foundry-vtt-types@https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2923f0c58609e5816186396f16d77948811fe711(b2939dc1d5a5e5597ee14ae72e5a6b17)'
+        version: '@league-of-foundry-developers/foundry-vtt-types@https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2a035d6b6b34f1897125043fb5b6796c400243b3(b2939dc1d5a5e5597ee14ae72e5a6b17)'
       globals:
         specifier: ^17.14.0
         version: 17.14.0
@@ -674,8 +674,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@league-of-foundry-developers/foundry-vtt-types@https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2923f0c58609e5816186396f16d77948811fe711':
-    resolution: {gitHosted: true, integrity: sha512-SmSVH/6e0Ns8NpbNs1s9n5Y/z1X4lAu1kLmBgmrvlaAGZ6xMeMCsDQF84FEfp7FIN7xRlnIyZU/U+kyYWlAKKw==, tarball: https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2923f0c58609e5816186396f16d77948811fe711}
+  '@league-of-foundry-developers/foundry-vtt-types@https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2a035d6b6b34f1897125043fb5b6796c400243b3':
+    resolution: {gitHosted: true, integrity: sha512-h+lYDapsnki9K4ebllv9cz+VlXJzzXaUhSm0ZHo1ly+YEj4xxNXzNx9v5HOtIn3aNMH66CSBd8NrayBiSmvtGQ==, tarball: https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2a035d6b6b34f1897125043fb5b6796c400243b3}
     version: 14.370.0
     peerDependencies:
       '@typescript/native-preview': '*'
@@ -719,8 +719,8 @@ packages:
   '@mdn/browser-compat-data@8.1.4':
     resolution: {integrity: sha512-Cgp3OP3u9x57kT1sZPI115SP5H1IyaBhdDPnvnHRYZ1988kW83wuqcIdcMinLJXlMKOL5Y2cufWHzngh5cVtow==}
 
-  '@mondarth/create-docs@0.4.0':
-    resolution: {integrity: sha512-94F0DgwTE5aRzdyUIS8Gl+Cm9mjPqLtyAiDKfVw6L3I1ltSNnOg7z8yUQFnVV5Xuwj2NlsNAyC9IWfqzIP+d2g==}
+  '@mondarth/create-docs@1.0.0':
+    resolution: {integrity: sha512-YBTjOAN5TQuKXZQ7IfF13IVnZEw9hedVQ4e9pqDTg/VR0mtFkyf8dk2pQf3KvbbGI0prtKyj23WoltFNHn7kDA==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -5611,7 +5611,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@league-of-foundry-developers/foundry-vtt-types@https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2923f0c58609e5816186396f16d77948811fe711(b2939dc1d5a5e5597ee14ae72e5a6b17)':
+  '@league-of-foundry-developers/foundry-vtt-types@https://codeload.github.com/League-of-Foundry-Developers/foundry-vtt-types/tar.gz/2a035d6b6b34f1897125043fb5b6796c400243b3(b2939dc1d5a5e5597ee14ae72e5a6b17)':
     dependencies:
       '@codemirror/lang-html': 6.4.12
       '@codemirror/lang-javascript': 6.2.5
@@ -5718,7 +5718,7 @@ snapshots:
 
   '@mdn/browser-compat-data@8.1.4': {}
 
-  '@mondarth/create-docs@0.4.0': {}
+  '@mondarth/create-docs@1.0.0': {}
 
   '@mondarth/fvtt-package-catalogue-contract@0.5.0':
     dependencies:
@@ -9226,7 +9226,7 @@ snapshots:
       is-plain-object: 5.1.0
       launder: 1.7.2
       parse-srcset: 1.0.2
-      postcss: 8.5.32
+      postcss: 8.5.34
 
   sax@1.6.1: {}
 

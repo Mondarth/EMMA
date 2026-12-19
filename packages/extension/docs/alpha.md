@@ -1,6 +1,3 @@
----
-orphan: true
----
 
 # EMMA's alpha
 

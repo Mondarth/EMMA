@@ -25,7 +25,7 @@ pnpm docs:<set>:dev         # live preview on http://localhost:8000
 ```
 
 Warnings fail a build. The extension's guide shows its store screenshots, which are not kept in the repository: each
-release of the extension takes them, and attaches them to its GitHub release (see {doc}`releases`). Its prepare
+release of the extension takes them, and attaches them to its GitHub release (see [](releases.md)). Its prepare
 script, `docs:extension:prepare` (`scripts/docs/fetch-screenshots.sh`), fetches the newest, with the GitHub CLI signed
 in: the set's build and its workflow run it first.
 

@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "1.0.0",
   "layout": {
     "name": "developer",
     "tagPrefix": "",
@@ -8,7 +8,7 @@
   },
   "files": {
     "docs/.gitignore": "b92b024a9f37894d3834b6d6bf3f68e161f0aa4199f22ad94ae0cc7c290383e9",
-    "docs/compose.yaml": "81a3150566c345438e7257ec2374edc4c49197d9731af1ecd31d667ce580aaad",
+    "docs/compose.yaml": "25597aabeb4bb42765ba28a54158dded7ee1997f57247c45594d17903bf7738a",
     ".github/workflows/docs-emma-developer.yml": "b280ab331541c392c5f79e1a2b1bacffbb66036df457ef7091f1af90e21f2beb"
   },
   "scripts": {

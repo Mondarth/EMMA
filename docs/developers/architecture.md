@@ -104,7 +104,7 @@ The module is the `packages/module` package of the repository's pnpm workspace; 
 ## The setup screen and the browser extension
 
 Foundry offers modules no way into its setup screen, so EMMA reaches it through a browser extension, which injects a
-script into the page with the user's permission (see {doc}`../extension`). Three packages make it up, besides the
+script into the page with the user's permission (see [](../extension.md)). Three packages make it up, besides the
 module:
 
 `packages/core` (`@mondarth/emma-core`)

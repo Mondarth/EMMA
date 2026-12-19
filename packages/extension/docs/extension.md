@@ -17,6 +17,7 @@ below. See [Help and feedback](https://docs.mondarth.com/emma/module/latest/help
 - A Foundry VTT server, version 14 or later, whose setup screen you can open: you need its administrator password.
 - EMMA 0.9 or later active in the worlds you want to see in detail (see [worlds without a record](#worlds-without-a-record)).
 
+(installing)=
 ## Installing
 
 Each version is published on GitHub, named **EMMA browser extension &lt;version&gt;**, marked as a pre-release so that
@@ -75,6 +76,7 @@ Once a server is activated, the extension's button offers:
 
 **Manage servers** lists every server EMMA is active on, with the same choices.
 
+(signing-in-to-emmas-catalogue)=
 ## Signing in to EMMA's catalogue
 
 On the setup screen, EMMA finds updates and the packages to install in EMMA's package catalogue, as you: the extension
@@ -472,6 +474,7 @@ says the module cannot take that version. EMMA keeps to Foundry's reading rather
 manifest that means "any 6.1" can say so with a maximum such as `6.1.99`. Only Foundry VTT's own `maximum`, as a whole
 number like `14`, is read as a whole generation, by Foundry and EMMA alike.
 
+(installing-1)=
 ### Installing
 
 The panels of the **Game systems** and **Modules** groups have an **Install** section below them, of the packages on
@@ -569,6 +572,7 @@ recommendation at first, so that a module added brings them all in; untick one i
 to leave it out. A module whose wanted recommendation cannot be added is not added either: the section says which, so
 that it can be unticked.
 
+(pinning)=
 ### Pinning
 
 A pin is a softer lock: it keeps one version of Foundry VTT, a game system or a module in every plan until it is
@@ -618,6 +622,7 @@ build, but still updates the game systems and modules that run on the build inst
 its build and still have its packages brought up to date. The tree's root shows the lock, **Locked in EMMA**. The
 browser remembers the lock for that server. It does not stop Foundry's own **Update Software**.
 
+(ignoring)=
 ### Ignoring
 
 A world, game system or module can be ignored, in EMMA alone: no plan takes it into account. This is the EMMA module's
@@ -640,6 +645,7 @@ Each world's panel, and each installed game system's and module's, has an **Igno
 greyed out and struck through in the tree, and can still be selected: its panel has an **Ignored** block in its top
 right corner, which stays in view as the panel scrolls. The browser remembers what is ignored for that server.
 
+(uninstalling)=
 ### Uninstalling
 
 The panel of a game system or module has an **Uninstall** action. **Uninstall <title>** puts the package in
@@ -664,6 +670,7 @@ A run uninstalls as Foundry's own **Uninstall** does once confirmed: the server 
 screen forgets it and reads the installation again. An uninstall stays in the plan while the package is still
 installed, as when its step failed.
 
+(worlds-without-a-record)=
 ### Worlds without a record
 
 EMMA learns which modules a world runs from the record EMMA keeps in the world's folder (see

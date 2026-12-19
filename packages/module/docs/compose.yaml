@@ -3,14 +3,15 @@
 # shown, unless it is given --force.
 #
 #   pnpm docs:module:build   build the HTML into packages/module/docs/_build/html
-#   pnpm docs:module:dev     live preview on http://localhost:8000 (DOCS_PORT)
+#   pnpm docs:module:dev     live preview on http://localhost:8000 (DOCS_PORT), reloading through 8001
+#                                    (DOCS_RELOAD_PORT, the same in the container, as each page names it)
 #
 # The toolchain image is the newest of its major version: `docker compose -f packages/module/docs/compose.yaml pull` fetches it.
 name: docs-emma-module
 
 services:
   docs:
-    image: ${DOCS_IMAGE:-ghcr.io/mondarth/sphinx:0}
+    image: ${DOCS_IMAGE:-ghcr.io/mondarth/myst:0}
     # Build as the calling user, so that the output is not owned by root.
     user: '${DOCS_UID:-1000}:${DOCS_GID:-1000}'
     volumes:
@@ -18,5 +19,7 @@ services:
     environment:
       # The version the documentation describes; a release build sets it.
       DOCS_VERSION: ${DOCS_VERSION:-dev}
+      DOCS_RELOAD_PORT: ${DOCS_RELOAD_PORT:-8001}
     ports:
       - '${DOCS_PORT:-8000}:8000'
+      - '${DOCS_RELOAD_PORT:-8001}:${DOCS_RELOAD_PORT:-8001}'

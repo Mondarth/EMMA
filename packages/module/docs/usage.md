@@ -88,6 +88,7 @@ be inaccurate. Hypothetical mode always judges as EMMA does.
 | Select a range                       | **Shift**-click           | **Shift** with the arrow keys          |
 | Select every module on that side     |                           | **Ctrl**+**A** (**⌘**+**A** on macOS)  |
 
+(related-modules-in-the-list-view)=
 ### Related modules in the list view
 
 When you check a module in the list view:
@@ -134,6 +135,7 @@ A module required by an active module cannot be selected on the active side, nor
 requiring one, on the inactive side, so it cannot be activated. An inactive module that conflicts with an active one is
 shown in red with a warning icon, as in the list view.
 
+(module-details)=
 ### Module details
 
 Every module in either view has a disclosure triangle at its far right. Click it to open a drawer below the module
@@ -369,6 +371,7 @@ Hypothetical mode is for trying setups out, so nothing in it is saved:
 
 Hypothetical mode is not remembered: it is off each time EMMA opens. Players are not offered it.
 
+(modules-hypothetical-mode-ignores)=
 ### Modules hypothetical mode ignores
 
 Very rarely a module has no manifest EMMA can read, such as one made by hand rather than installed from a release.
@@ -424,6 +427,7 @@ The file is rewritten only when the setup has changed. Closing the browser tab, 
 update it; the next start does. A world backup holds the whole world folder, so it includes the record, and restoring
 the backup restores the record that matches it.
 
+(changes-since-the-world-last-ran)=
 ### Changes since the world last ran
 
 When the world starts, its active GM's check compares the record with the installation before writing it again, and
@@ -444,6 +448,7 @@ joining later finds it written already.
 The file holds nothing private, but like everything in a world's folder, anyone who can reach your Foundry server can
 read it. Only a GM or assistant GM allowed to browse and upload files can write it.
 
+(settings)=
 ## Settings
 
 Disable EMMA
