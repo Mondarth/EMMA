@@ -118,9 +118,9 @@ with `extension-v<version>` tags, `packages/extension/CHANGELOG.md`, and a GitHu
    let the token put a tag on a commit with older workflow files. To count from the first commit all the same, push the
    tag yourself before the first release: `git tag v0.0.0 <first commit> && git push origin v0.0.0`.
 
-3. `packages/module/scripts/release/package.ts` stamps the version into `module.json` and `docs/conf.py`, builds from a clean `dist/`
+3. `packages/module/scripts/release/package.ts` stamps the version into `module.json`, builds from a clean `dist/`
    and creates `releases/module-v<version>.zip`.
-4. `CHANGELOG.md`, `module.json` and `docs/conf.py` are committed back to `main` as `chore(release): <version>`, the
+4. `CHANGELOG.md` and `module.json` are committed back to `main` as `chore(release): <version>`, the
    commit is tagged, and a GitHub release is published with the zip and `module.json` attached.
 5. The extension is released in the same way, after the module.
 6. The documentation is rebuilt and deployed, and `dev` is fast-forwarded to the release commits (or, if `dev` has
@@ -134,7 +134,7 @@ Foundry installs and updates the module from the manifest committed to `main`,
 Each release also keeps its own manifest, at `releases/download/v<version>/module.json`.
 
 To try the packaging step locally, run `node packages/module/scripts/release/package.ts <version>` and then discard the changes it makes
-to `packages/module/module.json` and `docs/conf.py`; the extension's is `node packages/extension/scripts/release/package.ts
+to `packages/module/module.json`; the extension's is `node packages/extension/scripts/release/package.ts
 <version>`, which changes `packages/extension/package.json`.
 
 ## End-to-end tests

@@ -1,9 +1,9 @@
 # Documentation
 
 EMMA's documentation is three sets, each set up by `@mondarth/create-docs`
-([Mondarth/docs](https://mondarth.github.io/docs/developer/create-docs.html)) and built with Sphinx and MyST, in the
-Mondarth theme, in the Mondarth toolchain image (`ghcr.io/mondarth/sphinx`). Nothing Python-related is installed on the
-host.
+([Mondarth/docs](https://mondarth.github.io/docs/developer/create-docs/)), written in [MyST Markdown](https://mystmd.org)
+and built with mystmd, Mondarth's site template, renderer and plugins, in the Mondarth toolchain image
+(`ghcr.io/mondarth/myst`). Nothing but Docker is needed on the host.
 
 | Set | Folder | Published |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ pnpm docs:developer:build   # docs/_build/html
 pnpm docs:<set>:dev         # live preview on http://localhost:8000
 ```
 
-Warnings fail a build. The extension's guide shows its store screenshots, which are not kept in the repository: each
+A warning from mystmd, or anything Mondarth's renderer cannot render, fails a build. The extension's guide shows its store screenshots, which are not kept in the repository: each
 release of the extension takes them, and attaches them to its GitHub release (see [](releases.md)). Its prepare
 script, `docs:extension:prepare` (`scripts/docs/fetch-screenshots.sh`), fetches the newest, with the GitHub CLI signed
 in: the set's build and its workflow run it first.
@@ -40,6 +40,7 @@ release. `pnpm docs:<set>:check` checks a set's setup.
 ## The toolchain
 
 The toolchain image is Mondarth/docs', at its major version: `docker compose -f <folder>/compose.yaml pull` fetches its
-newest. Its extensions, beyond those every set has (MyST, Mermaid, to-dos), are switched on in a set's `conf.py`: see
-[create-docs' extensions](https://mondarth.github.io/docs/developer/create-docs.html#extensions).
-`pnpm exec create-docs --dir <folder>` brings a set's generated files up to date.
+newest. A set's `myst.yml` is its own: its title and its contents (`project.toc`), each page listed, the first its
+home; a page left out is not built, and one listed as `hidden: true` is built but kept out of the contents, as the
+pages that have moved are. Substitutions, such as the developer guide's abbreviations (LSP, HMR), are in the set's manifest,
+`mondarth-docs.json`. `pnpm exec create-docs --dir <folder>` brings a set's generated files up to date.

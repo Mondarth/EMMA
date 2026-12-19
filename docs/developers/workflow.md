@@ -58,7 +58,7 @@ next one that does.
 | Dev CI (`dev.yml`)                       | pushes to `dev`, pull requests, the release workflow       | The quality gate                                              |
 | E2E (`e2e.yml`)                          | pull requests to `main`, by hand                           | Playwright against a real Foundry VTT server                  |
 | Release (`release.yml`)                  | pushes to `main`, by hand                                  | Dev CI, then semantic-release, the docs and the `dev` update  |
-| Build and Deploy Docs                    | pushes to `main` that change `docs/`, the release workflow | Builds the Sphinx site and deploys it to GitHub Pages         |
+| Docs (`docs-emma-<set>.yml`)             | pull requests that change a set, releases, `main`, by hand  | Builds each set with mystmd, and publishes it ([](documentation.md)) |
 | CodeQL (`codeql.yml`)                    | pushes and pull requests to `dev` and `main`, weekly       | Code scanning of the TypeScript and of the workflows|
 | Dependency review                        | pull requests                                              | Fails pull requests that add vulnerable dependencies          |
 
@@ -101,7 +101,7 @@ Runs on every push to `main`:
    1. on the very first run, tags the first commit `v0.0.0`, so that versions start at `0.x` (see `CONTRIBUTING.md`);
    2. works out the next version from the commits since the last `v*` tag, and stops if none warrants a release;
    3. writes the release notes and `CHANGELOG.md`;
-   4. runs `packages/module/scripts/release/package.ts`, which stamps the version into `module.json` and `docs/conf.py`, builds
+   4. runs `packages/module/scripts/release/package.ts`, which stamps the version into `module.json`, builds
       the module and zips it as `releases/module-v<version>.zip`;
    5. commits `chore(release): <version> [skip ci]` to `main` and tags it `v<version>`;
    6. publishes the GitHub release with the zip and `module.json` attached.
@@ -138,8 +138,7 @@ there are releasable commits.
 
 ## Dependency updates
 
-Dependabot checks weekly for updates to the npm packages, the GitHub Actions, the documentation's Python requirements
-and its Docker image, and raises them as pull requests against `dev`. Related packages are grouped into one pull
+Dependabot checks weekly for updates to the npm packages and the GitHub Actions, and raises them as pull requests against `dev`. Related packages are grouped into one pull
 request (Vitest, the commit tooling, semantic-release). Review and merge them like any other pull request; they reach
 users with the next release.
 
