@@ -63,7 +63,9 @@ documentation, are released with neither. That suits the commit types they usual
 which release nothing anyway. A merge commit changes no folder of its own: the commits it merges are counted instead.
 
 The version follows from the commits that count, as in [](workflow.md): `fix` → patch, `feat` → minor, `!` or
-`BREAKING CHANGE:` → major. A merge to `main` may release the module, the extension, both or neither.
+`BREAKING CHANGE:` → major, and a runtime dependency's bump, `build(deps)`, → patch (`RELEASE_RULES`, in
+`packages/release/src/rules.ts`, which both streams share; their notes show it under Build System). A development
+tool's bump, `build(deps-dev)`, releases nothing. A merge to `main` may release the module, the extension, both or neither.
 
 ### Why the extension's releases are pre-releases
 

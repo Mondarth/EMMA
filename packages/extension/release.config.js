@@ -11,7 +11,7 @@
  */
 import path from 'node:path';
 
-import { asPrerelease, onlyCommitsTo, packageFolders } from '@mondarth/emma-release';
+import { asPrerelease, NOTE_TYPES, onlyCommitsTo, packageFolders, RELEASE_RULES } from '@mondarth/emma-release';
 
 /** The folders whose commits make up the extension's releases. */
 const FOLDERS = packageFolders(path.resolve(import.meta.dirname, '../..'), 'packages/extension');
@@ -23,8 +23,14 @@ export default {
   branches: ['main'],
   tagFormat: 'extension-v${version}',
   plugins: [
-    await onlyCommitsTo(FOLDERS, ['@semantic-release/commit-analyzer', { preset: 'conventionalcommits' }]),
-    await onlyCommitsTo(FOLDERS, ['@semantic-release/release-notes-generator', { preset: 'conventionalcommits' }]),
+    await onlyCommitsTo(FOLDERS, [
+      '@semantic-release/commit-analyzer',
+      { preset: 'conventionalcommits', releaseRules: RELEASE_RULES },
+    ]),
+    await onlyCommitsTo(FOLDERS, [
+      '@semantic-release/release-notes-generator',
+      { preset: 'conventionalcommits', presetConfig: { types: NOTE_TYPES } },
+    ]),
     ['@semantic-release/changelog', { changelogFile: 'packages/extension/CHANGELOG.md' }],
     // Stamps the version into package.json, builds, and packages the builds into packages/extension/releases.
     // Afterwards, hands the version to the later jobs of the release workflow.
