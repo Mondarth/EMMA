@@ -24,5 +24,7 @@ Then enable **EMMA - Enhanced Module Manager Application** in your world under *
 ## Quick introduction
 
 
-[Watch a quick introduction to EMMA](https://www.youtube.com/watch?v=HwfXqIcS4vY) (video, on YouTube).
+:::{iframe} https://www.youtube.com/watch?v=HwfXqIcS4vY
 
+Watch a quick introduction to EMMA
+:::
