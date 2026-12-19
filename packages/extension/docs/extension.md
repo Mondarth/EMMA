@@ -1,134 +1,14 @@
-# The browser extension
+# Working with EMMA
 
-EMMA runs inside a world, but some of its work belongs outside any world: seeing every world on a Foundry VTT server at
-once, and which modules each one runs, before launching any of them. That happens on Foundry's setup screen, which
-modules cannot change. So EMMA comes with a browser extension that adds EMMA to the setup screen, on the servers you
-choose.
+Click on the EMMA button to open EMMA. The default window shows two panels
+side-by-side: the installation tree to the left and the details panels to the
+right showing more information for the item currently selected in the
+installation tree.
 
-:::{note}
-The extension is not listed in the Chrome Web Store or on Firefox Add-ons yet: you install it by hand, as described
-below. See [Help and feedback](https://docs.mondarth.com/emma/module/latest/help.html) for where to ask questions and report problems.
-:::
+## The installation tree
 
-## Requirements
-
-- A Chromium browser (Chrome, Edge, Brave, Vivaldi, Opera…), version 102 or later, or Firefox 128 or later. Safari is
-  not supported yet.
-- A Foundry VTT server, version 14 or later, whose setup screen you can open: you need its administrator password.
-- EMMA 0.9 or later active in the worlds you want to see in detail (see [worlds without a record](#worlds-without-a-record)).
-
-(installing)=
-## Installing
-
-Each version is published on GitHub, named **EMMA browser extension &lt;version&gt;**, marked as a pre-release so that
-the module's releases stay GitHub's latest (see the developers' notes on releases). Find the
-newest on the [EMMA releases page](https://github.com/Mondarth/EMMA/releases?q=extension&expanded=true).
-
-### Chrome, Edge and other Chromium browsers
-
-1. Download `emma-extension-chromium-v<version>.zip` from the release.
-2. Unzip it into a folder you will keep. The browser loads the extension from that folder each time it starts, so do
-   not delete or move it.
-3. Open the extensions page: `chrome://extensions` in Chrome, `edge://extensions` in Edge.
-4. Turn on **Developer mode**.
-5. Choose **Load unpacked** and select the folder.
-6. Pin **EMMA for Foundry VTT** to the toolbar, from the extensions (puzzle piece) menu, so its button is at
-   hand.
-
-Some browsers remind you at start-up that an extension in developer mode is installed. That is expected of an extension
-installed by hand.
-
-To update, download the newer zip, replace the folder's contents with it, and choose the reload button on EMMA's card on
-the extensions page.
-
-### Firefox
-
-From version 0.16.0, EMMA for Foundry VTT is listed on Firefox Add-ons (addons.mozilla.org), once Mozilla has reviewed
-it: install it from there, with **Add to Firefox**, and Firefox keeps it up to date.
-
-A release's `emma-extension-firefox-v<version>.zip` is the build as submitted for review, unsigned, so Firefox can load
-it only until it restarts: unzip it, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…**
-and select the `manifest.json` inside. Versions before 0.16.0 were released signed, as `.xpi` files, for installing by
-hand.
-
-## Activating EMMA on a server
-
-Installing the extension gives it no access to any site. You allow it, server by server:
-
-1. Open your server's setup screen and log in as the administrator.
-2. Choose the extension's button in the browser's toolbar. It shows the server's address.
-3. Choose one of:
-   - **Activate on this server**: the browser asks whether to let the extension read and change the server's pages.
-     Allow it, and EMMA opens on the setup screen now, and by itself each time you open this server's setup screen.
-   - **Open EMMA just this once**: EMMA opens on this setup screen now, without any lasting permission. Nothing is
-     remembered, and next time you choose the button again.
-
-Firefox cannot limit a permission to one port of a server. On Firefox, allowing `http://localhost:30000` allows every
-port of `localhost`; EMMA still opens by itself only on the server you activated.
-
-### Choosing how EMMA opens
-
-Once a server is activated, the extension's button offers:
-
-- **Open EMMA by itself on this server's setup screen**: clear it to have EMMA open only when you choose **Open EMMA
-  now**.
-- **Forget this server**: forgets the server, and gives up the permission to read and change its pages.
-
-**Manage servers** lists every server EMMA is active on, with the same choices.
-
-(signing-in-to-emmas-catalogue)=
-## Signing in to EMMA's catalogue
-
-On the setup screen, EMMA finds updates and the packages to install in EMMA's package catalogue, as you: the extension
-signs in to the catalogue with your catalogue account, which needs a subscription. The rest of EMMA on the setup
-screen (the installation tree, the world records, notes, and the guard on Foundry's buttons) works without signing in.
-
-1. Open the extension's options: **Manage servers** in its popup, or the extension's details in the browser.
-2. Under **EMMA's catalogue**, choose **Sign in to EMMA's catalogue**. The catalogue's page opens in a new tab, and the
-   options page shows a code.
-3. On the catalogue's page, sign in if you are not already, check that it shows the same code, and choose **Approve**.
-
-The options page then says whom it is signed in as, by the nickname you set on your profile, if any, then the name
-the accounts gave you (**Signed in as Ulenar (amber-fox-oak-01).**), and until when you are subscribed. If EMMA's footer on the setup
-screen asks you to sign in, its **Sign in to EMMA's catalogue** button opens the options page. If your subscription
-has ended, the footer says when, with a link to renew it.
-
-The extension keeps its sign-in in your browser, where Foundry's pages cannot read it, and only the extension's own
-background script uses it. **Sign out** on the options page makes the browser forget it; to end it on the catalogue
-too, sign it out from your catalogue profile's **Signed-in devices**, where it shows as *EMMA's browser extension*.
-A sign-in lasts 30 days, renewed while it is used.
-
-## On the setup screen
-
-With EMMA open, the setup screen changes in two ways.
-
-**EMMA's button** joins the menu at the top of the screen, beside Foundry's own. It opens EMMA's window, whose title
-gives EMMA's version, such as **EMMA - installation (0.16.0)**: say which one you ran when you ask for help.
-
-**While the window opens**, each time it does, a large spinner and **Analyzing** sit in its middle, until EMMA has read
-the installation and looked for updates; reading it again while the window is open shows only the **Read again** button
-busy.
-
-**Foundry's own installs, updates, uninstalls and locks are disabled**: the **Install** button, **Update All**, and the
-update button on each package are greyed out, and say that EMMA manages packages on this screen if chosen. So do
-**Uninstall**, **Lock** and **Unlock** in the package menu of a game system or module, before Foundry asks anything.
-That keeps packages from changing behind EMMA's back; EMMA's own uninstall and lock are the ways in. Worlds are not
-affected: uninstalling, locking, creating and launching them. To let Foundry install and update packages again, select
-the root of EMMA's tree and check **Let Foundry install and update packages here**. The browser remembers the choice
-for that server.
-
-**While EMMA works on something you did**, the item you did it to is covered by a spinner and a word for what EMMA is
-doing, until it is done: a tree row while EMMA plans the version you chose there (**Planning**), a row of the plan
-while EMMA plans without it, a package in an **Install** section while EMMA looks it up and plans it, the manifest URL
-while EMMA reads it (**Reading**), and the buttons that lock (**Locking**), ignore (**Ignoring**), uninstall, plan the
-best versions, resume a saved plan (**Resuming**), **Check live** (**Checking**) and **Refresh** (**Refreshing**). A
-button is disabled meanwhile, so that what it does is not asked for twice. A version list opens at once, with a spinner
-while EMMA checks which versions work with what is chosen, which can take a second or two for a package with many.
-
-### The installation tree
-
-EMMA's window shows the installation as a tree, and beside it what is selected in it. The tree has three branches, in
-the order Foundry's Setup screen gives them: the worlds, the game systems, and the modules:
+EMMA's window shows the installation as a tree to the left. The tree has three top level branches, presented in the order Foundry's Setup screen gives
+them: the worlds, the game systems, and the modules:
 
 :::{figure} _static/screenshots/screenshot-1-installation-tree.png
 :alt: EMMA's window: the installation tree, with its worlds, game system and modules, and a module's panel giving its update
@@ -246,10 +126,10 @@ The extension works out updates with its own code, built in: it needs no code fr
 need not be installed for it. The module still records, in each world it is active in, what that world runs (see
 [worlds without a record](#worlds-without-a-record)).
 
-EMMA offers a package only versions that are safe for every world that uses it, as Foundry installs one version of a
-package for all of them:
+EMMA offers a package only versions that are safe for _every world that uses it_, as Foundry installs one version of a
+package for all worlds:
 
-- For each world with a record, EMMA works out the best setup of the installed Foundry VTT, the world's game system and
+- For each world with a record (has the EMMA module active), EMMA works out the best setup of the installed Foundry VTT, the world's game system and
   the modules its record says are active, each moved up to the newest version that works with the others. A package is
   offered the newest version that every world using it can take. If EMMA cannot plan updates for a world, nothing
   that world uses is offered an update, and the footer says so. The world itself is not changed: EMMA judges by what
@@ -260,8 +140,15 @@ package for all of them:
   or of anything else, and a game system it ignores is taken as installed.
 - The game system of a world without a record is not offered an update, as EMMA cannot tell whether the modules the
   world runs would work with one.
-- A package no world with a record uses, such as a module that no world has active, is offered its newest version that
-  the installed Foundry VTT can run.
+
+  :::{danger}
+  Although EMMA tries to never break a world any world without a record (has no
+  EMMA module active) is **at risk** because the EMMA extension cannot 'see' what
+  might be effected by any planned changed. Basically, it is best to ensure that
+  the EMMA module is active in _all_ worlds. 
+  :::
+- A package no world with a record uses, such as a module that no world has
+active, is offered its newest version that the installed Foundry VTT can run.
 
 Foundry VTT itself is offered an update too, on the tree's root row: the newest stable build that every world with a
 record can take, with its game system and modules free to move up as well. A world without a record holds Foundry VTT
@@ -448,7 +335,7 @@ EMMA finds versions in EMMA's package catalogue alone, in one request: it holds 
 packages and of those it is asked for, with the Foundry VTT versions each works with, and checks each package's own
 manifest about every hour, so it knows a version published by the manifest alone. A package it does not hold yet,
 such as one installed from a manifest only, it fetches by the manifest URL EMMA sends, to give it next time. Until you
-sign in (see [signing in](#signing-in-to-emmas-catalogue)), or while your subscription has ended, EMMA does not ask
+sign in (see [signing in](#connect)), or while your subscription has ended, EMMA does not ask
 the catalogue, and its footer says what to do. When the catalogue cannot be reached, or in a development build
 without one, EMMA knows only what is installed, offers no updates, and its footer says **Catalogue unreachable**;
 **Refresh** tries again.
@@ -474,7 +361,6 @@ says the module cannot take that version. EMMA keeps to Foundry's reading rather
 manifest that means "any 6.1" can say so with a maximum such as `6.1.99`. Only Foundry VTT's own `maximum`, as a whole
 number like `14`, is read as a whole generation, by Foundry and EMMA alike.
 
-(installing-1)=
 ### Installing
 
 The panels of the **Game systems** and **Modules** groups have an **Install** section below them, of the packages on
@@ -594,6 +480,7 @@ pin. A pin whose
 version is no longer found, or that the plan cannot take with the other pins, is left out of the plan and shows in red
 in the **Pinned** list, its tooltip saying why, until it is unpinned.
 
+(locking)=
 ### Locking
 
 A game system or module locked in Foundry has a lock beside it in the tree. EMMA keeps it as it is installed, as
@@ -626,7 +513,7 @@ browser remembers the lock for that server. It does not stop Foundry's own **Upd
 ### Ignoring
 
 A world, game system or module can be ignored, in EMMA alone: no plan takes it into account. This is the EMMA module's
-hypothetical-mode ignore (see [Modules hypothetical mode ignores](https://docs.mondarth.com/emma/module/latest/usage.html#modules-hypothetical-mode-ignores)), extended
+hypothetical-mode ignore (see [Modules hypothetical mode ignores](https://docs.mondarth.com/emma/module/latest/hypothetical/#modules-hypothetical-mode-ignores)), extended
 to whole worlds and to game systems, outside any one world.
 
 - **An ignored game system or module** stays at its installed version. EMMA never looks up or judges its other
@@ -674,7 +561,7 @@ installed, as when its step failed.
 ### Worlds without a record
 
 EMMA learns which modules a world runs from the record EMMA keeps in the world's folder (see
-[The world record](https://docs.mondarth.com/emma/module/latest/usage.html#the-world-record)). A world that has not been opened with EMMA 0.9 or later active has no
+[The world record](https://docs.mondarth.com/emma/module/latest/usage/#the-world-record)). A world that has not been opened with EMMA 0.9 or later active has no
 record yet, and is marked **No record**: open it once, with EMMA active, and EMMA records its setup. A world whose
 record cannot be read is marked **Record unreadable**; opening it with EMMA active records it again.
 
@@ -690,6 +577,7 @@ install from, goes to the catalogue too, which reads it. Each request to the cat
 says it is you, and the extension's version; the catalogue keeps what its privacy page says it does. EMMA asks nothing else, and sends nothing about your worlds, your server
 or you.
 
+(limitations)=
 ## Limitations
 
 - A plan may fail part-way, as Foundry may refuse an install EMMA could not foresee. Back up your worlds before running

@@ -8,7 +8,11 @@ project:
   toc:
     - file: "index.md"
     - file: "usage.md"
+    - file: "views.md"
+    - file: "hypothetical.md"
+    - file: "settings.md"
     - file: "help.md"
+      hidden: true
 site:
   template: /opt/mondarth/theme
   options:
