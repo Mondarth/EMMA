@@ -14,13 +14,13 @@ hand.
 | Counts commits to  | `packages/module`, `packages/core`                        | `packages/extension`, `packages/setup`, `packages/core`       |
 | Tags               | `v<version>`                                              | `extension-v<version>`                                        |
 | Changelog          | `CHANGELOG.md`                                            | `packages/extension/CHANGELOG.md`                             |
-| Version kept in    | `packages/module/module.json`, `docs/conf.py`             | `packages/extension/package.json`, which its manifests use    |
+| Version kept in    | `packages/module/module.json`                             | `packages/extension/package.json`, which its manifests use    |
 | Packaged by        | `packages/module/scripts/release/package.ts`              | `packages/extension/scripts/release/package.ts`               |
 | GitHub release     | the latest release, with the zip and `module.json`        | a pre-release, with the Chromium zip and the Firefox add-on   |
 | Release commit     | `chore(release): <version> [skip ci]`                     | `chore(release): extension <version> [skip ci]`               |
 
 Both streams run from the repository's root, so that each can commit files outside its package, such as the module's
-`docs/conf.py`. The extension's stream runs after the module's, from the module's release commit if there is one.
+`CHANGELOG.md`. The extension's stream runs after the module's, from the module's release commit if there is one.
 
 ### Publishing the module to Foundry VTT
 
@@ -212,7 +212,7 @@ published.
 The packaging scripts can be run on their own, from the repository's root:
 
 - `node packages/module/scripts/release/package.ts <version>` stamps, builds and zips the module; discard its changes
-  to `packages/module/module.json` and `docs/conf.py` afterwards.
+  to `packages/module/module.json` afterwards.
 - `node packages/extension/scripts/release/package.ts <version>` stamps, builds and packages the extension into
   `packages/extension/releases/`, unsigned unless `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` are set; discard its change to
   `packages/extension/package.json` afterwards.
