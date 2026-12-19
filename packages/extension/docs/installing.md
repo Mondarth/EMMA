@@ -16,13 +16,13 @@ The extension is listed in the Chrome Web Store and on Firefox Add-ons: simply s
 1. Open whe [Chrome Web Store](https://chromewebstore.google.com/).
 2. Search for 'EMMA fo Foundry VTT'.
 3. Click to install and allow EMMA the access it requires.
-4. (optional but recommendde) Pin EMMA to your browser's tool bar.
+4. (optional but recommended) Pin EMMA to your browser's tool bar.
 
 ### Firefox
 
 1. Open [Mozilla Add-ons](https://addons.mozilla.org).
 2. Search for 'EMMA for Foundry VTT'
 3. Select 'Add to Firefox', then 'Add' to allow EMMA the access it requires.
-4. (optional but recommendde) Pin EMMA to your browser's tool bar.
+4. (optional but recommended) Pin EMMA to your browser's tool bar.
 
 

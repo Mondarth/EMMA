@@ -62,16 +62,16 @@ EMMA operates in two modes.
 
 Normal
 : In this mode you activate and deactivate modules in the current world. This is a two step process, similar to the
-  standard module management application: select the modulesr to activate and deactivate, then click the `Save` button
+  standard module management application: select the modules to activate and deactivate, then click the `Save` button
   to commit those staged changes and actually activate or deactivate those modules.
 
   Views deal with [normal mode](./views) operation.
 
 Hypothetical
 : In hypothetical mode nothing can be saved, nothing you do in hypothetical mode has an effect on your Foundry game. Its purpose
-  is to test what the efffect of changes on your Foundry game.
+  is to test what the effect of changes on your Foundry game.
 
-  [Hypothetical mode](./hypothetical) is documentetd separately.
+  [Hypothetical mode](./hypothetical) is documented separately.
   
 
 (the-world-record)=

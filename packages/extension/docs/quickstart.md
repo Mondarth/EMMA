@@ -72,7 +72,7 @@ So far EMMA has been preparing to perform updates. Now that you have a plan it i
 
 1. With the plan showing in the lower panel, click the **Run Plan** button.
 
-You will be prsented with a final 'Run order' for the plan.
+You will be presented with a final 'Run order' for the plan.
 
 2. Click **Run** to confirm to EMMA that it should execute the plan as shown.
 

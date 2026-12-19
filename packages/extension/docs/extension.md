@@ -2,7 +2,7 @@
 
 Click on the EMMA button to open EMMA. The default window shows two panels
 side-by-side: the installation tree to the left and the details panels to the
-right showing hore information for the item curently selected in the
+right showing more information for the item currently selected in the
 installation tree.
 
 ## The installation tree

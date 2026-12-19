@@ -2,7 +2,7 @@
 
 Installing the extension gives it no access to any site. You allow it to add EMMA, server by server:
 
-1. Open your Foundy setup screen and log in as the administrator.
+1. Open your Foundry setup screen and log in as the administrator.
 2. Choose the extension's button in the browser's toolbar. It shows the server's address.
 3. Choose one of:
    - **Activate on this server**: the browser asks whether to let the extension read and change the server's pages.

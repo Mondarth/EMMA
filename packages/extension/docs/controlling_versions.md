@@ -34,11 +34,11 @@ When pinned an item shows with the 'Pin' icon active ![pin active](images/EMMA_i
 Locking is similar to pinning with two important differences.
 
 1. You can only lock the currently installed version.
-2. Locking is a basic Foundy action. Locking a package in EMMA also locks it in Foundry VTT and _vice versa_.
+2. Locking is a basic Foundry action. Locking a package in EMMA also locks it in Foundry VTT and _vice versa_.
 
 ## Ignore a package
 
-There are rare occassions where EMMA has difficulty with packages. If a package
+There are rare occasions where EMMA has difficulty with packages. If a package
 has a public version and a private version EMMA can only see the public version
 data so if you have a private version installed EMMA may suggest you 'update' the
 public version (as it is the ony version EMMA can 'see'). This is likely wrong.
