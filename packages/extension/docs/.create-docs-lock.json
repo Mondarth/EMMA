@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "1.0.0",
   "layout": {
     "name": "extension",
     "tagPrefix": "extension-v",
@@ -8,8 +8,8 @@
   },
   "files": {
     "packages/extension/docs/.gitignore": "b2d9a7d884fe3cd661ad6828bec89eb533a6c3ad81234fe7af2385b5caeda5aa",
-    "packages/extension/docs/compose.yaml": "7520de23342b73ab0185cdf4a025e12e187da5f7f92eb946cacf8618607cae62",
-    ".github/workflows/docs-emma-extension.yml": "76b16c369a9ecad8ae7aa4a319f13e39213bb86daebce8cfc1d890ef3fa5b028"
+    "packages/extension/docs/compose.yaml": "6592971b59abfc2dc974a3bfb4992ce6e97595083cd7a774f435ad90798a3bba",
+    ".github/workflows/docs-emma-extension.yml": "cc3b2949f608e47d056c121e785c6e89249a4254fe69c6cce1ea72411a787be8"
   },
   "scripts": {
     "docs:extension:build": "pnpm run --if-present docs:extension:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/extension/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html",

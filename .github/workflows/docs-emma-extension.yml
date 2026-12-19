@@ -4,9 +4,10 @@
 #
 # EMMA browser extension, published to docs.mondarth.com, at /emma/extension/<version>/:
 #
-#   - at each release of the package it documents (packages/extension/package.json), when the release's tag is pushed
-#     (extension-v<version>), or when the release workflow calls this one (a tag pushed with the default
-#     GITHUB_TOKEN starts no workflow);
+#   - at each release of the package it documents (packages/extension/package.json), when the release workflow calls this
+#     one, with the release's tag as its ref; or when the release's tag (extension-v<version>) is pushed, which starts
+#     it only if pushed with a token other than the default GITHUB_TOKEN, on a commit that does not say [skip ci], as a
+#     semantic-release commit does;
 #   - by hand (Actions > Docs: EMMA browser extension > Run workflow): any versions, from any branch, tag or commit, as
 #     a correction to a version already released, built from its documentation maintenance branch, or the
 #     documentation of a release published after it. Each upload is a revision of its version: the newest is served.
@@ -87,13 +88,14 @@ jobs:
         run: pnpm run --if-present docs:extension:prepare
         env:
           GH_TOKEN: ${{ github.token }}
-      # Each version is built on its own, as each page's footer names its version, then uploaded.
+      # Each version's site output is built on its own, then uploaded, for docs.mondarth.com to render, each page's
+      # footer naming its version.
       - name: Build and publish each version
         run: |
           versions="${VERSIONS:-$(pnpm exec create-docs version --dir packages/extension/docs)}"
           for version in ${versions}; do
             rm -rf packages/extension/docs/_build
-            DOCS_VERSION="${version}" DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/extension/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html
+            DOCS_VERSION="${version}" DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/extension/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs site
             pnpm exec create-docs publish --dir packages/extension/docs --version "${version}"
           done
         env:

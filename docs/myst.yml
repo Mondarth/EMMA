@@ -1,0 +1,32 @@
+# mystmd's configuration for EMMA developer guide: its contents (project.toc), each page listed, the first its home; and
+# the toolchain image's site template and Mondarth's plugins, which its build needs. The set's own, to add to.
+version: 1
+project:
+  title: "EMMA developer guide"
+  plugins:
+    - /opt/mondarth/plugins/mondarth.mjs
+  toc:
+    - file: "index.md"
+    - title: "For Developers:"
+      children:
+        - file: "developers/prerequisites.md"
+        - file: "developers/setup.md"
+        - file: "developers/architecture.md"
+        - file: "developers/workflow.md"
+        - file: "developers/releases.md"
+        - file: "developers/github-setup.md"
+        - file: "developers/default-catalogue.md"
+        - file: "developers/documentation.md"
+    - file: "alpha.md"
+      hidden: true
+    - file: "extension.md"
+      hidden: true
+    - file: "help.md"
+      hidden: true
+    - file: "usage.md"
+      hidden: true
+site:
+  template: /opt/mondarth/theme
+  options:
+    # Each page's address keeps its folders: developer/setup.md is developer/setup/.
+    folders: true

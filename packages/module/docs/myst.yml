@@ -1,0 +1,16 @@
+# mystmd's configuration for EMMA: its contents (project.toc), each page listed, the first its home; and
+# the toolchain image's site template and Mondarth's plugins, which its build needs. The set's own, to add to.
+version: 1
+project:
+  title: "EMMA"
+  plugins:
+    - /opt/mondarth/plugins/mondarth.mjs
+  toc:
+    - file: "index.md"
+    - file: "usage.md"
+    - file: "help.md"
+site:
+  template: /opt/mondarth/theme
+  options:
+    # Each page's address keeps its folders: developer/setup.md is developer/setup/.
+    folders: true
