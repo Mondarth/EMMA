@@ -297,8 +297,8 @@ importers:
         version: link:../core
     devDependencies:
       '@mondarth/fvtt-package-catalogue-contract':
-        specifier: 0.6.0
-        version: 0.6.0
+        specifier: 0.9.1
+        version: 0.9.1
       '@mondarth/fvtt-resolver':
         specifier: 0.11.7
         version: 0.11.7
@@ -728,8 +728,8 @@ packages:
     resolution: {integrity: sha512-1PHJUj70+kGsDuHvuyTToY4pqooNeN/ngByFHkoaBUX8I6vRJZVyw6zb9XLFgtl8K1klzBxesyfBNvNLJmfKvQ==}
     engines: {node: '>=24'}
 
-  '@mondarth/fvtt-package-catalogue-contract@0.6.0':
-    resolution: {integrity: sha512-wLYAPAoNdIg+1uQGkAIgl77HmlfS9RroyjMv5WKf2FNjWsG8gKEHSeR7LfNo/4SZ1CXsCSmFHAb6rj0eFKnCsw==}
+  '@mondarth/fvtt-package-catalogue-contract@0.9.1':
+    resolution: {integrity: sha512-ma8Bj0NZoQMcVeHx4s+65ZWCAShRvJZeL0NTF64Zp7UCydmpphglOBo2ebos4MFS6RF+Krgy2y3CDLWOTFTYWA==}
     engines: {node: '>=24'}
 
   '@mondarth/fvtt-resolver@0.11.7':
@@ -5724,7 +5724,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@mondarth/fvtt-package-catalogue-contract@0.6.0':
+  '@mondarth/fvtt-package-catalogue-contract@0.9.1':
     dependencies:
       zod: 4.6.7
 
