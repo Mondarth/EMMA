@@ -7,7 +7,13 @@ project:
     - /opt/mondarth/plugins/mondarth.mjs
   toc:
     - file: "index.md"
+    - file: "installing.md"
+    - file: "activating.md"
+    - file: "quickstart.md"
     - file: "extension.md"
+    - file: "plan.md"
+    - file: "controlling_versions.md"
+    - file: "help.md"
     - file: "alpha.md"
       hidden: true
 site:

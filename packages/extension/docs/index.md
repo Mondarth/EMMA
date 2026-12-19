@@ -7,7 +7,7 @@ documentation](https://docs.mondarth.com/emma/module/latest/).
 The [EMMA module](https://docs.mondarth.com/emma/module/latest/) runs inside a world, but some of its work belongs outside any world: seeing every world on a Foundry VTT server at
 once, and which modules each one runs, before launching any of them.
 
-See [Help and feedback](https://docs.mondarth.com/emma/module/latest/help.html) for where to ask questions and report problems.
+See [Help and feedback](help.md) for where to ask questions and report problems.
 
 ## Why an extension?
 
@@ -23,15 +23,3 @@ installation it ultimately still uses only Foundry's own module install and
 update functions. EMMA's plan execution is effectively a series of manual
 installs using specific module versions.
 :::
-
-```{toctree}
-:maxdepth: 2
-
-installing
-activating
-quickstart
-extension
-plan
-controlling_versions
-help
-```

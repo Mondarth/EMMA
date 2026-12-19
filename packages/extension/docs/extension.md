@@ -335,7 +335,7 @@ EMMA finds versions in EMMA's package catalogue alone, in one request: it holds 
 packages and of those it is asked for, with the Foundry VTT versions each works with, and checks each package's own
 manifest about every hour, so it knows a version published by the manifest alone. A package it does not hold yet,
 such as one installed from a manifest only, it fetches by the manifest URL EMMA sends, to give it next time. Until you
-sign in (see [signing in](#signing-in-to-emmas-catalogue)), or while your subscription has ended, EMMA does not ask
+sign in (see [signing in](#connect)), or while your subscription has ended, EMMA does not ask
 the catalogue, and its footer says what to do. When the catalogue cannot be reached, or in a development build
 without one, EMMA knows only what is installed, offers no updates, and its footer says **Catalogue unreachable**;
 **Refresh** tries again.
@@ -458,6 +458,7 @@ recommendation at first, so that a module added brings them all in; untick one i
 to leave it out. A module whose wanted recommendation cannot be added is not added either: the section says which, so
 that it can be unticked.
 
+(pinning)=
 ### Pinning
 
 A pin is a softer lock: it keeps one version of Foundry VTT, a game system or a module in every plan until it is
@@ -479,6 +480,7 @@ pin. A pin whose
 version is no longer found, or that the plan cannot take with the other pins, is left out of the plan and shows in red
 in the **Pinned** list, its tooltip saying why, until it is unpinned.
 
+(locking)=
 ### Locking
 
 A game system or module locked in Foundry has a lock beside it in the tree. EMMA keeps it as it is installed, as
@@ -507,10 +509,11 @@ build, but still updates the game systems and modules that run on the build inst
 its build and still have its packages brought up to date. The tree's root shows the lock, **Locked in EMMA**. The
 browser remembers the lock for that server. It does not stop Foundry's own **Update Software**.
 
+(ignoring)=
 ### Ignoring
 
 A world, game system or module can be ignored, in EMMA alone: no plan takes it into account. This is the EMMA module's
-hypothetical-mode ignore (see [Modules hypothetical mode ignores](https://docs.mondarth.com/emma/module/latest/usage.html#modules-hypothetical-mode-ignores)), extended
+hypothetical-mode ignore (see [Modules hypothetical mode ignores](https://docs.mondarth.com/emma/module/latest/hypothetical/#modules-hypothetical-mode-ignores)), extended
 to whole worlds and to game systems, outside any one world.
 
 - **An ignored game system or module** stays at its installed version. EMMA never looks up or judges its other
@@ -529,6 +532,7 @@ Each world's panel, and each installed game system's and module's, has an **Igno
 greyed out and struck through in the tree, and can still be selected: its panel has an **Ignored** block in its top
 right corner, which stays in view as the panel scrolls. The browser remembers what is ignored for that server.
 
+(uninstalling)=
 ### Uninstalling
 
 The panel of a game system or module has an **Uninstall** action. **Uninstall <title>** puts the package in
@@ -553,10 +557,11 @@ A run uninstalls as Foundry's own **Uninstall** does once confirmed: the server 
 screen forgets it and reads the installation again. An uninstall stays in the plan while the package is still
 installed, as when its step failed.
 
+(worlds-without-a-record)=
 ### Worlds without a record
 
 EMMA learns which modules a world runs from the record EMMA keeps in the world's folder (see
-[The world record](https://docs.mondarth.com/emma/module/latest/usage.html#the-world-record)). A world that has not been opened with EMMA 0.9 or later active has no
+[The world record](https://docs.mondarth.com/emma/module/latest/usage/#the-world-record)). A world that has not been opened with EMMA 0.9 or later active has no
 record yet, and is marked **No record**: open it once, with EMMA active, and EMMA records its setup. A world whose
 record cannot be read is marked **Record unreadable**; opening it with EMMA active records it again.
 
@@ -572,6 +577,7 @@ install from, goes to the catalogue too, which reads it. Each request to the cat
 says it is you, and the extension's version; the catalogue keeps what its privacy page says it does. EMMA asks nothing else, and sends nothing about your worlds, your server
 or you.
 
+(limitations)=
 ## Limitations
 
 - A plan may fail part-way, as Foundry may refuse an install EMMA could not foresee. Back up your worlds before running

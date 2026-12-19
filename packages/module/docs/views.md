@@ -11,7 +11,7 @@ active (moved across but not yet 'Saved') is also checked against the modules it
 active or inactive checks the others again. Foundry's own Module Management checks only the Foundry version, so it can
 show a module as verified that does not work with your game system. To see Foundry's own badges instead, choose
 **Foundry VTT's own checks** under **Badge checks** (see [Settings](./settings)); the footer then warns that they may
-be inaccurate. [Hypothetical mode](#hypothetical-mode) always judges as EMMA does.
+be inaccurate. [Hypothetical mode](hypothetical.md) always judges as EMMA does.
 
 | Badge   | Meaning                                                                                       |
 | ------- | --------------------------------------------------------------------------------------------- |
@@ -22,6 +22,7 @@ be inaccurate. [Hypothetical mode](#hypothetical-mode) always judges as EMMA doe
 
 
 
+(module-details)=
 ### Module details
 
 Every module in either view has a disclosure triangle at its far right. Click it to open a drawer below the module

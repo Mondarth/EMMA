@@ -188,6 +188,7 @@ Hypothetical mode is for trying setups out, so nothing in it is saved:
 
 Hypothetical mode is not remembered: it is off each time EMMA opens. Players are not offered it.
 
+(modules-hypothetical-mode-ignores)=
 ## Modules hypothetical mode ignores
 
 Sometimes a module has no manifest EMMA can read, such as one made by hand rather than installed from a release or one the author has chosen as private in the catalogue.

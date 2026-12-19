@@ -10,7 +10,7 @@ Get set up:
 
 Recommended:
 
-4. Install and activate [EMMA module](https://docs.mondarth.com/emma/module/latest/usage.html) in every world. (This provides data about the world to EMMA on the setup screen.)
+4. Install and activate [EMMA module](https://docs.mondarth.com/emma/module/latest/) in every world. (This provides data about the world to EMMA on the setup screen.)
 
 Check for updates:
 
@@ -33,7 +33,7 @@ Congratulations you're up to date!
 
 ## Wait! It says I need to update Foundry VTT
 
-If a newer version of Foundry VTT is available EMMA will probably recommend it. Often you will not want to update your Foundry VTT install, so you can tell EMMA to stay with your current installed version by [Pinning]() or [Locking]() your Foundry VTT.
+If a newer version of Foundry VTT is available EMMA will probably recommend it. Often you will not want to update your Foundry VTT install, so you can tell EMMA to stay with your current installed version by [Pinning](#pinning) or [Locking](#locking) your Foundry VTT.
 
 Let's **Lock** Foundry VTT to your installed version.
 
@@ -53,7 +53,7 @@ compatible).
 
 This is the benefit of using the EMMA module in all your worlds. With it installed EMMA can ensure[^limit] none of your worlds will be broken by updates.
 
-Any package (Game System or Module) can be [Locked]() or [Pinned]() just as we did with the Foundry VTT core itself.
+Any package (Game System or Module) can be [Locked](#locking) or [Pinned](#pinning) just as we did with the Foundry VTT core itself.
 
 1. Select the Game System in the installation tree.
 2. In its details panel select **Lock...**

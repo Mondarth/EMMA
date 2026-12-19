@@ -5,15 +5,6 @@ installs, updates and removals that keep a world's modules working together. Its
 setup screen, across every world on a server: see [the browser extension's
 documentation](https://docs.mondarth.com/emma/extension/latest/).
 
-```{toctree}
-:maxdepth: 2
-
-usage
-views
-hypothetical
-settings
-```
-
 ## Requirements
 
 - Foundry VTT version 13 or later.
@@ -33,7 +24,5 @@ Then enable **EMMA - Enhanced Module Manager Application** in your world under *
 ## Quick introduction
 
 
-```{raw} html
-<iframe src="https://youtube.com/embed/HwfXqIcS4vY" width="600" height="400"></iframe>
-```
+[Watch a quick introduction to EMMA](https://www.youtube.com/watch?v=HwfXqIcS4vY) (video, on YouTube).
 

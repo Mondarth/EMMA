@@ -74,12 +74,13 @@ Hypothetical
   [Hypothetical mode](./hypothetical) is documentetd separately.
   
 
+(the-world-record)=
 ## The world record
 
 EMMA keeps a small file, `mondarth-emma.json`, in the root of each world's folder that has EMMA active. It records the
 world's setup: the Foundry version, the game system and its version, and each module the world has saved as active,
 with its version. Tools outside the world can read it, so that a world can be checked before it is launched: EMMA's
-[browser extension](https://docs.mondarth.com/emma/extension/latest/extension.html) shows it on the setup screen.
+[browser extension](https://docs.mondarth.com/emma/extension/latest/extension/) shows it on the setup screen.
 
 A GM keeps it up to date, without being asked:
 
@@ -92,6 +93,7 @@ The file is rewritten only when the setup has changed. Closing the browser tab, 
 update it; the next start does. A world backup holds the whole world folder, so it includes the record, and restoring
 the backup restores the record that matches it.
 
+(changes-since-the-world-last-ran)=
 ### Changes since the world last ran
 
 When the world starts, its active GM's check compares the record with the installation before writing it again, and
