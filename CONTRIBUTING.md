@@ -108,8 +108,9 @@ with `extension-v<version>` tags, `packages/extension/CHANGELOG.md`, and a GitHu
 
 1. The push to `main` runs the **Release** workflow, which first runs the whole of Dev CI.
 2. When CI passes, [semantic-release](https://semantic-release.gitbook.io/) reads the commits since the last `v*` tag
-   that change the module or the shared code, and decides the next version: `fix` → patch, `feat` → minor, `!` or `BREAKING CHANGE:` → major. Other types
-   (`docs`, `test`, `ci`, …) do not trigger a release. Versions start from `0.0.0`: on its first run the workflow tags
+   that change the module or the shared code, and decides the next version: `fix` → patch, `feat` → minor, `!` or `BREAKING CHANGE:` → major, and a runtime
+   dependency's bump, `build(deps)`, → patch. Other types (`docs`, `test`, `ci`, `build(deps-dev)`, …) do not trigger a
+   release. Versions start from `0.0.0`: on its first run the workflow tags
    the repository's first commit `v0.0.0`, so the first `feat` is released as `0.1.0`. (A `fix` before any `feat`
    would be `0.0.1`, and a breaking change moves to `1.0.0`.)
 

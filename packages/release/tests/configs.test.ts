@@ -2,6 +2,7 @@
  * The repository's release configurations: each package is released on its own, from the commits that change it.
  */
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 
 import { describe, expect, test } from 'vitest';
@@ -148,5 +149,67 @@ describe('the two release streams', async () => {
     expect(optionsOf(moduleConfig, '@semantic-release/github').failTitle).not.toBe(
       optionsOf(extensionConfig, '@semantic-release/github').failTitle,
     );
+  });
+});
+
+/**
+ * Load a step of a plugin from semantic-release's own dependencies, as semantic-release does.
+ * @param name - The plugin's module
+ * @param step - The step
+ * @returns The step
+ */
+async function stepOf<T>(name: string, step: string): Promise<T> {
+  const fromSemanticRelease = createRequire(createRequire(import.meta.url).resolve('semantic-release/package.json'));
+  const loaded = (await import(fromSemanticRelease.resolve(name))) as Record<string, unknown>;
+  return loaded[step] as T;
+}
+
+type AnalyzeCommits = (config: PluginConfig, context: object) => Promise<string | null>;
+type GenerateNotes = (config: PluginConfig, context: object) => Promise<string>;
+
+const QUIET = { log: () => undefined, error: () => undefined };
+
+describe.each([
+  ['the module', 'packages/module'],
+  ['the extension', 'packages/extension'],
+])("%s's releases", (_, folder) => {
+  test.each([
+    ['build(deps): bump a runtime library', 'patch'],
+    ['build(deps-dev): bump a development tool', null],
+    ['build(repo): change how it is built', null],
+    ['fix(module): repair a thing', 'patch'],
+    ['feat(module): add a thing', 'minor'],
+  ])('are cut for %s: %s', async (message, release) => {
+    const config = await configOf(folder);
+    const analyzeCommits = await stepOf<AnalyzeCommits>('@semantic-release/commit-analyzer', 'analyzeCommits');
+
+    const type = await analyzeCommits(optionsOf(config, '@semantic-release/commit-analyzer'), {
+      cwd: REPOSITORY,
+      logger: QUIET,
+      commits: [{ hash: 'aaaaaaa1', message }],
+    });
+
+    expect(type).toBe(release);
+  });
+
+  test("say what a dependency's bump was, and leave the chores out", async () => {
+    const config = await configOf(folder);
+    const generateNotes = await stepOf<GenerateNotes>('@semantic-release/release-notes-generator', 'generateNotes');
+
+    const notes = await generateNotes(optionsOf(config, '@semantic-release/release-notes-generator'), {
+      cwd: REPOSITORY,
+      options: { repositoryUrl: 'https://github.com/Mondarth/EMMA.git' },
+      logger: QUIET,
+      lastRelease: { gitTag: 'v1.0.0', version: '1.0.0' },
+      nextRelease: { gitTag: 'v1.0.1', version: '1.0.1' },
+      commits: [
+        { hash: 'aaaaaaa1', message: 'build(deps): bump a runtime library' },
+        { hash: 'aaaaaaa2', message: 'chore(repo): not in the notes' },
+      ],
+    });
+
+    expect(notes).toContain('### Build System');
+    expect(notes).toContain('**deps:** bump a runtime library');
+    expect(notes).not.toContain('not in the notes');
   });
 });
