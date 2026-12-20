@@ -14,8 +14,7 @@ export interface ReleaseRule {
 export interface NoteType {
   readonly type: string;
   readonly section: string;
-  /** Left out of the notes: `hidden` for the preset up to version 9, `effect` from 10. */
-  readonly hidden?: boolean;
+  /** Left out of the notes (conventionalcommits 10's `effect`; the `hidden` that 9 read is ignored now). */
   readonly effect?: 'hidden';
 }
 
@@ -36,10 +35,10 @@ export const NOTE_TYPES: readonly NoteType[] = [
   { type: 'perf', section: 'Performance Improvements' },
   { type: 'revert', section: 'Reverts' },
   { type: 'build', section: 'Build System' },
-  { type: 'docs', section: 'Documentation', hidden: true, effect: 'hidden' },
-  { type: 'style', section: 'Styles', hidden: true, effect: 'hidden' },
-  { type: 'chore', section: 'Miscellaneous Chores', hidden: true, effect: 'hidden' },
-  { type: 'refactor', section: 'Code Refactoring', hidden: true, effect: 'hidden' },
-  { type: 'test', section: 'Tests', hidden: true, effect: 'hidden' },
-  { type: 'ci', section: 'Continuous Integration', hidden: true, effect: 'hidden' },
+  { type: 'docs', section: 'Documentation', effect: 'hidden' },
+  { type: 'style', section: 'Styles', effect: 'hidden' },
+  { type: 'chore', section: 'Miscellaneous Chores', effect: 'hidden' },
+  { type: 'refactor', section: 'Code Refactoring', effect: 'hidden' },
+  { type: 'test', section: 'Tests', effect: 'hidden' },
+  { type: 'ci', section: 'Continuous Integration', effect: 'hidden' },
 ];
