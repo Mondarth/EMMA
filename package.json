@@ -10,7 +10,7 @@
   ],
   "packageManager": "pnpm@12.0.0-rc.7",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "config": {
     "commitizen": {
