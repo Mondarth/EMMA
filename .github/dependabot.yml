@@ -23,17 +23,6 @@ updates:
     commit-message:
       prefix: build
       include: scope
-    ignore:
-      # Version 10 needs conventional-changelog-writer 9, but semantic-release's notes generator still uses writer 8,
-      # so the release notes would fail to render. Lift this once the generator upgrades.
-      - dependency-name: conventional-changelog-conventionalcommits
-        update-types:
-          - version-update:semver-major
-      # Version 26 needs Node 26.13 or later, and the workflows run Node 24 (.github/actions/setup). Lift this when they
-      # move to Node 26, checking the release against semantic-release 26's new core.
-      - dependency-name: semantic-release
-        update-types:
-          - version-update:semver-major
     groups:
       vitest:
         patterns:
