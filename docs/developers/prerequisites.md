@@ -1,7 +1,7 @@
 # Prerequisites
 
 `nodeJS`
-: This template is tested against `nodejs` version 24.
+: Node.js 26 or later. Mondarth generally stays on the latest LTS release of Node.js, where practicable, its published packages included. The version a repository runs is in its `.nvmrc`, which CI reads and which a version manager such as fnm or nvm picks up.
 
 `pnpm`
 : The package manager.
