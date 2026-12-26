@@ -18,6 +18,6 @@
     "@mondarth/emma-core": "workspace:*",
     "@mondarth/emma-setup": "workspace:*",
     "@types/chrome": "^0.3.7",
-    "web-ext": "^10.8.0"
+    "web-ext": "^10.10.0"
   }
 }
