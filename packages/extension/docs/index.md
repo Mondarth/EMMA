@@ -18,7 +18,8 @@ installation and updates run. The EMMA extension recognises Foundry VTT's Setup
 page and will, with your permission, add EMMA to the page when
 opened.
 
-:::{important} While EMMA provides you with a lot of control over updating your
+:::{important} 
+While EMMA provides you with a lot of control over updating your
 installation it ultimately still uses only Foundry's own module install and
 update functions. EMMA's plan execution is effectively a series of manual
 installs using specific module versions.
