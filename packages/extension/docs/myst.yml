@@ -14,7 +14,6 @@ project:
       children:
         - file: installation_tree.md
         - file: details_panel.md
-    - file: "extension.md"
     - file: "plan.md"
       children:
         - file: "run_plan.md"
