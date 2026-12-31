@@ -7,7 +7,20 @@ project:
     - /opt/mondarth/plugins/mondarth.mjs
   toc:
     - file: "index.md"
-    - file: "extension.md"
+    - file: "installing.md"
+    - file: "activating.md"
+    - file: "quickstart.md"
+    - file: "working_with_emma.md"
+      children:
+        - file: installation_tree.md
+        - file: details_panel.md
+    - file: "plan.md"
+      children:
+        - file: "run_plan.md"
+    - file: "modules.md"
+    - file: "controlling_versions.md"
+    - file: "help.md"
+    - file: "privacy.md"
     - file: "alpha.md"
       hidden: true
 site:
