@@ -18,3 +18,8 @@ minimumReleaseAgeExclude:
 # development dependency of the workspace root, which every package resolves from.
 packages:
   - packages/*
+overrides:
+  # multimatch 8, which web-ext uses, asks for minimatch 10, and every 10.x carries two advisories (GHSA-g3hv-75wg-m249,
+  # GHSA-c859-jr93-m5j4) fixed only in 11.0.8. multimatch imports only the named `minimatch` export, which 11 keeps.
+  # Remove once multimatch moves to minimatch 11.
+  "multimatch@8>minimatch": ^11.0.30
