@@ -24,7 +24,7 @@ EMMA will find the best available versions for your installation and show you an
 
 EMMA presents the final run order for your update.
 
-9. Click **Run** to conform that EMMA should execute the plan shown.
+9. Click **Run** to confirm that EMMA should execute the plan shown.
 
 EMMA will execute the updates.
 

@@ -42,6 +42,19 @@ the accounts gave you (**Signed in as Ulenar (amber-fox-oak-01).**), and the dat
 screen asks you to sign in, its **Sign in to EMMA's catalogue** button opens the options page. If your subscription
 has ended, the footer says when, with a link to renew it.
 
+:::{warning} No auto renewal!
+
+I hate auto-renewing subscriptions, so the catalogue subscriptions work by 'buying time'. Once your time runs out your
+subscription ends and you will have to buy more time to reactivate it.
+
+```{tip} Free trial
+
+New users are offered a free trial subscription, to you can try the EMMA extension free of risk.
+```
+
+You can buy more time at any time, it is added on to the end of your current subscription. Simple.
+:::
+
 The extension keeps its sign-in in your browser, where Foundry's pages cannot read it, and only the extension's own
 background script uses it. **Sign out** on the options page makes the browser forget it; to end it on the catalogue
 too, sign it out from your catalogue profile's **Signed-in devices**, where it shows as *EMMA's browser extension*.

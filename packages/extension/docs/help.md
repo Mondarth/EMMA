@@ -3,7 +3,7 @@
 ## Before you run a plan
 
 Running a plan installs, updates and uninstalls packages, and can update Foundry VTT itself. EMMA backs up the worlds a
-plan affects, and can take a snapshot first (see [The browser extension](extension.md)), but keep your own backups of
+plan affects, and can take a snapshot first, but keep your own backups of
 the worlds you play, as for any change to a server. See also the extension's [Limitations](#limitations).
 
 ## Which version you ran
@@ -13,8 +13,8 @@ ask for help or report a problem.
 
 ## Where to find help
 
-- **Documentation:** [The browser extension](extension.md) describes the extension and EMMA on the setup screen, and
+- **Documentation:** This document describes the extension and EMMA on the setup screen, and
   [the module's guide](https://docs.mondarth.com/emma/module/latest/) describes the EMMA module in a world.
 - **Discord:** ask questions, and tell us what you find, on [EMMA's Discord server](https://discord.gg/uJqFdjNsU4).
-- **Issues:** report a problem on [GitHub](https://github.com/Mondarth/EMMA/issues), with EMMA's version and what you
-  did.
+- **Issues:** report a problem on [GitHub](https://github.com/Mondarth/EMMA/issues), with EMMA's version, whether you
+are reporting against the module, extension, or both, and what you did.
