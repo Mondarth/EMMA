@@ -1,3 +1,9 @@
+## [0.17.1](https://github.com/Mondarth/EMMA/compare/v0.17.0...v0.17.1) (2027-01-01)
+
+### Build System
+
+* **deps:** move to @mondarth/fvtt-resolver 0.11.8 and contract 0.9.1 ([093cf0b](https://github.com/Mondarth/EMMA/commit/093cf0b4f54fe49777b233935e48b4d8864e67e2)), closes [#277](https://github.com/Mondarth/EMMA/issues/277), references [#277](https://github.com/Mondarth/EMMA/issues/277)
+
 ## [0.17.0](https://github.com/Mondarth/EMMA/compare/v0.16.0...v0.17.0) (2026-12-05)
 
 ### Features
