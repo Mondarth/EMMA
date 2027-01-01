@@ -1,3 +1,12 @@
+## [0.18.1](https://github.com/Mondarth/EMMA/compare/extension-v0.18.0...extension-v0.18.1) (2027-01-01)
+
+### Build System
+
+* **deps-dev:** Bump @types/chrome from 0.3.9 to 0.3.10 ([8e7e00a](https://github.com/Mondarth/EMMA/commit/8e7e00a4f7d445ddcc3c4f62e827470bc954dbf1))
+* **deps-dev:** move to web-ext 10.10.0, minimatch 11 for multimatch ([a606daa](https://github.com/Mondarth/EMMA/commit/a606daa9382205fb37f283f939a1c3077796cf1d)), references [#303](https://github.com/Mondarth/EMMA/issues/303)
+* **deps:** move to @mondarth/fvtt-resolver 0.11.8 and contract 0.9.1 ([093cf0b](https://github.com/Mondarth/EMMA/commit/093cf0b4f54fe49777b233935e48b4d8864e67e2)), closes [#277](https://github.com/Mondarth/EMMA/issues/277), references [#277](https://github.com/Mondarth/EMMA/issues/277)
+* **deps:** move to Node.js 26 ([0a67b23](https://github.com/Mondarth/EMMA/commit/0a67b235489bf8a3898e1d72a4242d3cb3cba87e))
+
 ## [0.18.0](https://github.com/Mondarth/EMMA/compare/extension-v0.17.0...extension-v0.18.0) (2026-12-05)
 
 ### Features
