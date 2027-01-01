@@ -71,8 +71,8 @@ in its manifest (`scripts/manifest.ts`), and AMO's review holds it to it:
 
 ## Source code instructions (the version's)
 
-> Requirements: Node.js 24, pnpm 12 (the version in the root `package.json`'s `packageManager`; `corepack enable`
-> gives it), `zip`, on Linux or macOS.
+> Requirements: Node.js 26, pnpm 12 (the version in the root `package.json`'s `packageManager`;
+> `npm install --global pnpm@<that version>` gives it), `zip`, on Linux or macOS.
 >
 > ```sh
 > pnpm install --frozen-lockfile

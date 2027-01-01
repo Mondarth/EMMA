@@ -46,7 +46,7 @@ Under *Settings → Secrets and variables → Actions → Secrets*:
 | `FOUNDRY_LICENSE_KEY`   | E2E     | A Foundry VTT licence key for the test server                                     |
 | `FOUNDRY_ADMIN_KEY`     | E2E     | Any password; the tests use it to administer the test server                      |
 | `CODECOV_TOKEN`         | Dev CI  | Optional. Uploads coverage to [Codecov](https://about.codecov.io) (step 8)        |
-| `EMMA_MODULE_CATALOGUE_KEY` | Release | Required. The module's API key for the default package catalogue, listed in the catalogue as `module:<key>` (see {doc}`default-catalogue`) |
+| `EMMA_MODULE_CATALOGUE_KEY` | Release | Required. The module's API key for the default package catalogue, listed in the catalogue as `module:<key>` (see [](default-catalogue.md)) |
 | `AMO_JWT_ISSUER`        | Release | Optional. The issuer of an API key from addons.mozilla.org, to have Mozilla sign the Firefox extension |
 | `AMO_JWT_SECRET`        | Release | Optional. That API key's secret                                          |
 | `FOUNDRY_PACKAGE_RELEASE_TOKEN` | Release | The module's package release token, from its page on foundryvtt.com, to publish each release to Foundry VTT's package listing |

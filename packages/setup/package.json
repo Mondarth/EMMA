@@ -16,7 +16,7 @@
     "@mondarth/emma-core": "workspace:*"
   },
   "devDependencies": {
-    "@mondarth/fvtt-package-catalogue-contract": "0.6.0",
-    "@mondarth/fvtt-resolver": "0.11.7"
+    "@mondarth/fvtt-package-catalogue-contract": "0.9.1",
+    "@mondarth/fvtt-resolver": "0.11.8"
   }
 }

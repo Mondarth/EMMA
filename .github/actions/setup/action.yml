@@ -7,9 +7,10 @@ runs:
     # Installs the pnpm version pinned by packageManager in package.json.
     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
+    # The Node.js .nvmrc names, as the docs workflows and a developer's version manager (fnm, nvm) read it.
     - uses: actions/setup-node@v7
       with:
-        node-version: 24.x
+        node-version-file: .nvmrc
         cache: pnpm
 
     - name: Install dependencies

@@ -6,5 +6,9 @@
   "source": "https://github.com/Mondarth/EMMA",
   "version": {
     "from": "packages/module/module.json"
+  },
+  "substitutions": {
+    "LSP": "{abbr}`LSP (Language Server Protocol)`",
+    "HMR": "{abbr}`HMR (Hot Module Reload)`"
   }
 }

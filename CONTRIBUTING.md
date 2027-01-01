@@ -108,8 +108,9 @@ with `extension-v<version>` tags, `packages/extension/CHANGELOG.md`, and a GitHu
 
 1. The push to `main` runs the **Release** workflow, which first runs the whole of Dev CI.
 2. When CI passes, [semantic-release](https://semantic-release.gitbook.io/) reads the commits since the last `v*` tag
-   that change the module or the shared code, and decides the next version: `fix` → patch, `feat` → minor, `!` or `BREAKING CHANGE:` → major. Other types
-   (`docs`, `test`, `ci`, …) do not trigger a release. Versions start from `0.0.0`: on its first run the workflow tags
+   that change the module or the shared code, and decides the next version: `fix` → patch, `feat` → minor, `!` or `BREAKING CHANGE:` → major, and a runtime
+   dependency's bump, `build(deps)`, → patch. Other types (`docs`, `test`, `ci`, `build(deps-dev)`, …) do not trigger a
+   release. Versions start from `0.0.0`: on its first run the workflow tags
    the repository's first commit `v0.0.0`, so the first `feat` is released as `0.1.0`. (A `fix` before any `feat`
    would be `0.0.1`, and a breaking change moves to `1.0.0`.)
 
@@ -118,9 +119,9 @@ with `extension-v<version>` tags, `packages/extension/CHANGELOG.md`, and a GitHu
    let the token put a tag on a commit with older workflow files. To count from the first commit all the same, push the
    tag yourself before the first release: `git tag v0.0.0 <first commit> && git push origin v0.0.0`.
 
-3. `packages/module/scripts/release/package.ts` stamps the version into `module.json` and `docs/conf.py`, builds from a clean `dist/`
+3. `packages/module/scripts/release/package.ts` stamps the version into `module.json`, builds from a clean `dist/`
    and creates `releases/module-v<version>.zip`.
-4. `CHANGELOG.md`, `module.json` and `docs/conf.py` are committed back to `main` as `chore(release): <version>`, the
+4. `CHANGELOG.md` and `module.json` are committed back to `main` as `chore(release): <version>`, the
    commit is tagged, and a GitHub release is published with the zip and `module.json` attached.
 5. The extension is released in the same way, after the module.
 6. The documentation is rebuilt and deployed, and `dev` is fast-forwarded to the release commits (or, if `dev` has
@@ -134,7 +135,7 @@ Foundry installs and updates the module from the manifest committed to `main`,
 Each release also keeps its own manifest, at `releases/download/v<version>/module.json`.
 
 To try the packaging step locally, run `node packages/module/scripts/release/package.ts <version>` and then discard the changes it makes
-to `packages/module/module.json` and `docs/conf.py`; the extension's is `node packages/extension/scripts/release/package.ts
+to `packages/module/module.json`; the extension's is `node packages/extension/scripts/release/package.ts
 <version>`, which changes `packages/extension/package.json`.
 
 ## End-to-end tests

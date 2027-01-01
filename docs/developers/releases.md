@@ -2,7 +2,7 @@
 
 The repository releases two of its packages, each on its own: the Foundry VTT module and the browser extension. Each
 has its own versions, tags, changelog and GitHub releases, made by semantic-release from the commits that change it.
-The *Release* workflow releases both on every push to `main` (see {doc}`workflow`); nothing in a release is done by
+The *Release* workflow releases both on every push to `main` (see [](workflow.md)); nothing in a release is done by
 hand.
 
 ## The release streams
@@ -14,13 +14,13 @@ hand.
 | Counts commits to  | `packages/module`, `packages/core`                        | `packages/extension`, `packages/setup`, `packages/core`       |
 | Tags               | `v<version>`                                              | `extension-v<version>`                                        |
 | Changelog          | `CHANGELOG.md`                                            | `packages/extension/CHANGELOG.md`                             |
-| Version kept in    | `packages/module/module.json`, `docs/conf.py`             | `packages/extension/package.json`, which its manifests use    |
+| Version kept in    | `packages/module/module.json`                             | `packages/extension/package.json`, which its manifests use    |
 | Packaged by        | `packages/module/scripts/release/package.ts`              | `packages/extension/scripts/release/package.ts`               |
 | GitHub release     | the latest release, with the zip and `module.json`        | a pre-release, with the Chromium zip and the Firefox add-on   |
 | Release commit     | `chore(release): <version> [skip ci]`                     | `chore(release): extension <version> [skip ci]`               |
 
 Both streams run from the repository's root, so that each can commit files outside its package, such as the module's
-`docs/conf.py`. The extension's stream runs after the module's, from the module's release commit if there is one.
+`CHANGELOG.md`. The extension's stream runs after the module's, from the module's release commit if there is one.
 
 ### Publishing the module to Foundry VTT
 
@@ -62,8 +62,10 @@ Commits that change only files outside every package, such as the root `package.
 documentation, are released with neither. That suits the commit types they usually have (`build`, `ci`, `docs`),
 which release nothing anyway. A merge commit changes no folder of its own: the commits it merges are counted instead.
 
-The version follows from the commits that count, as in {doc}`workflow`: `fix` → patch, `feat` → minor, `!` or
-`BREAKING CHANGE:` → major. A merge to `main` may release the module, the extension, both or neither.
+The version follows from the commits that count, as in [](workflow.md): `fix` → patch, `feat` → minor, `!` or
+`BREAKING CHANGE:` → major, and a runtime dependency's bump, `build(deps)`, → patch (`RELEASE_RULES`, in
+`packages/release/src/rules.ts`, which both streams share; their notes show it under Build System). A development
+tool's bump, `build(deps-dev)`, releases nothing. A merge to `main` may release the module, the extension, both or neither.
 
 ### Why the extension's releases are pre-releases
 
@@ -85,6 +87,7 @@ alone does not take them.
 They can be taken by hand too, at any ref, from the **Store screenshots** workflow's **Run workflow**: they are then
 the run's `store-screenshots` artifact, and attached to nothing.
 
+(submitting-the-extension-to-addonsmozillaorg)=
 ### Submitting the extension to addons.mozilla.org
 
 Each release of the extension submits its Firefox build to addons.mozilla.org (AMO) as a **listed** version, for
@@ -211,7 +214,7 @@ published.
 The packaging scripts can be run on their own, from the repository's root:
 
 - `node packages/module/scripts/release/package.ts <version>` stamps, builds and zips the module; discard its changes
-  to `packages/module/module.json` and `docs/conf.py` afterwards.
+  to `packages/module/module.json` afterwards.
 - `node packages/extension/scripts/release/package.ts <version>` stamps, builds and packages the extension into
   `packages/extension/releases/`, unsigned unless `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` are set; discard its change to
   `packages/extension/package.json` afterwards.

@@ -91,18 +91,19 @@ The server reads `hostname` and `ports.base` from `.pdt/mount.json`, as the modu
 ```
 
 The EMMA extension finds updates with its own setup kit (`packages/setup/src/foundry/kit.ts`), so the EMMA module need
-not be installed for it; the module is needed in a world for its record (see {doc}`architecture`).
+not be installed for it; the module is needed in a world for its record (see [](architecture.md)).
 
 A development build has no package catalogue, so the EMMA extension finds no updates: it knows only what is
-installed (see {doc}`default-catalogue`). See [testing with a catalogue](#testing-with-a-catalogue) to give it one.
+installed (see [](default-catalogue.md)). See [testing with a catalogue](#testing-with-a-catalogue) to give it one.
 
 Do not have the browser extension active for the development server's address as well: the EMMA extension starts once
 on a page, so the one that starts first would win.
 
+(testing-with-a-catalogue)=
 ## Testing with a catalogue
 
 On the setup screen, EMMA asks its catalogue as the user the browser extension signed in, through the extension (see
-{doc}`default-catalogue`). Two development commands give it a catalogue of your own, such as the catalogue's
+[](default-catalogue.md)). Two development commands give it a catalogue of your own, such as the catalogue's
 development server (`pnpm dev` in the catalogue's repository, with `--host` for other machines to reach it), named in
 `EMMA_DEV_CATALOGUE_URL`, and the accounts' development server, where you sign in (`pnpm dev:accounts` there, on
 5174), named in `EMMA_DEV_ACCOUNTS_URL`. `http` is allowed in both, as they are never a release's: a release refuses to
