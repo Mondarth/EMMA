@@ -1,7 +1,7 @@
 
 # EMMA's alpha has moved
 
-EMMA's documentation for those who use it is now published on docs.mondarth.com: [EMMA's alpha](https://docs.mondarth.com/emma/extension/latest/alpha.html).
+EMMA's documentation for those who use it is now published on docs.mondarth.com: [EMMA's alpha](https://docs.mondarth.com/emma/extension/latest/alpha/).
 
-```{redirect} https://docs.mondarth.com/emma/extension/latest/alpha.html
+```{redirect} https://docs.mondarth.com/emma/extension/latest/alpha/
 ```
