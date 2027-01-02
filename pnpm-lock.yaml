@@ -300,8 +300,8 @@ importers:
         version: link:../core
     devDependencies:
       '@mondarth/fvtt-package-catalogue-contract':
-        specifier: 0.9.1
-        version: 0.9.1
+        specifier: 0.9.2
+        version: 0.9.2
       '@mondarth/fvtt-resolver':
         specifier: 0.11.8
         version: 0.11.8
@@ -846,9 +846,9 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@mondarth/fvtt-package-catalogue-contract@0.9.1':
-    resolution: {integrity: sha512-ma8Bj0NZoQMcVeHx4s+65ZWCAShRvJZeL0NTF64Zp7UCydmpphglOBo2ebos4MFS6RF+Krgy2y3CDLWOTFTYWA==}
-    engines: {node: '>=24'}
+  '@mondarth/fvtt-package-catalogue-contract@0.9.2':
+    resolution: {integrity: sha512-4UARTBboYzSI3Q1+p+iApMILgdVDxBNL6EW9WBQyPFGv51eMpxqm7tgSyYn4RoEphc9jLWL+P/nFJN2MWrFidg==}
+    engines: {node: '>=26'}
 
   '@mondarth/fvtt-resolver@0.11.8':
     resolution: {integrity: sha512-D/FOvXH+gaSG20TsCc3wRlPooP1FRfThzyz/EC9CHy+IL/oCD8P2zTlunt8ZvrQUHyhhbvahG9iSFioWLIt+tw==}
@@ -5722,13 +5722,13 @@ snapshots:
 
   '@mondarth/create-docs@1.1.0': {}
 
-  '@mondarth/fvtt-package-catalogue-contract@0.9.1':
+  '@mondarth/fvtt-package-catalogue-contract@0.9.2':
     dependencies:
       zod: 4.6.7
 
   '@mondarth/fvtt-resolver@0.11.8':
     dependencies:
-      '@mondarth/fvtt-package-catalogue-contract': 0.9.1
+      '@mondarth/fvtt-package-catalogue-contract': 0.9.2
       zod: 4.6.7
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
