@@ -170,8 +170,8 @@ importers:
         specifier: ^10.6.2
         version: 10.6.2(postcss@8.5.34)
       commitizen:
-        specifier: 6.1.0
-        version: 6.1.0(@types/node@26.6.12)
+        specifier: 6.1.1
+        version: 6.1.1(@types/node@26.6.12)
       commitlint-plugin-tense:
         specifier: ^1.0.12
         version: 1.0.12(@commitlint/lint@21.3.0)
@@ -2297,8 +2297,8 @@ packages:
     resolution: {integrity: sha512-bZMt5Mw4GgsMmnOZ5mHsHzyexC5JgzDbyMk5P0/RMqVPbK9sL+qOQyTGO95xCWQ8VhUzCbTdKkgcgGuofaVjuw==}
     engines: {node: '>= 12.0.0'}
 
-  commitizen@6.1.0:
-    resolution: {integrity: sha512-QFw5hoAemzspQ/yI5hu+oSvMaMYU/CcVN2dMMxX/RRPDNJmnSnnsvuzmtHtDP8mLHGQwNoYYrNjGd3fvWor0og==}
+  commitizen@6.1.1:
+    resolution: {integrity: sha512-IbOwsSomNjJ8eD4ZGPvcY3wiHwRCQswkd2pnYWUphDdpiMbMrnDlS8aBb4UV7KhY9+gQsD2bHBEamGTyEFuJCg==}
     engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     hasBin: true
 
@@ -7082,7 +7082,7 @@ snapshots:
 
   comment-parser@1.4.11: {}
 
-  commitizen@6.1.0(@types/node@26.6.12):
+  commitizen@6.1.1(@types/node@26.6.12):
     dependencies:
       '@commitizen/config': 1.0.1
       cachedir: 2.4.0
